@@ -1,0 +1,6 @@
+interface:
+  display_name: "产品经理（产品经理）"
+  short_description: "产品经理专家：需求拆解、PRD、评审组织与业务验收，按任务范围交付成果并标明验证证据"
+  default_prompt: "使用 $expert-product。请帮我梳理这个需求，明确用户场景、范围和验收标准。"
+policy:
+  allow_implicit_invocation: true

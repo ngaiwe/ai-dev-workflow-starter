@@ -1,0 +1,217 @@
+{
+  "date": "2026-10-10",
+  "github_api_query": "skills in:name stars:>3000",
+  "sort": "stars desc",
+  "returned": 40,
+  "total_matching": 103,
+  "results": [
+    {
+      "repository": "mattpocock/skills",
+      "stars": 282995,
+      "url": "https://github.com/mattpocock/skills"
+    },
+    {
+      "repository": "multica-ai/andrej-karpathy-skills",
+      "stars": 217781,
+      "url": "https://github.com/multica-ai/andrej-karpathy-skills"
+    },
+    {
+      "repository": "anthropics/skills",
+      "stars": 180198,
+      "url": "https://github.com/anthropics/skills"
+    },
+    {
+      "repository": "addyosmani/agent-skills",
+      "stars": 104108,
+      "url": "https://github.com/addyosmani/agent-skills"
+    },
+    {
+      "repository": "ComposioHQ/awesome-claude-skills",
+      "stars": 76769,
+      "url": "https://github.com/ComposioHQ/awesome-claude-skills"
+    },
+    {
+      "repository": "VoltAgent/awesome-openclaw-skills",
+      "stars": 53027,
+      "url": "https://github.com/VoltAgent/awesome-openclaw-skills"
+    },
+    {
+      "repository": "Imbad0202/academic-research-skills",
+      "stars": 51098,
+      "url": "https://github.com/Imbad0202/academic-research-skills"
+    },
+    {
+      "repository": "kepano/obsidian-skills",
+      "stars": 49344,
+      "url": "https://github.com/kepano/obsidian-skills"
+    },
+    {
+      "repository": "K-Dense-AI/scientific-agent-skills",
+      "stars": 48198,
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills"
+    },
+    {
+      "repository": "sickn33/agentic-awesome-skills",
+      "stars": 47399,
+      "url": "https://github.com/sickn33/agentic-awesome-skills"
+    },
+    {
+      "repository": "Yuan1z0825/nature-skills",
+      "stars": 46974,
+      "url": "https://github.com/Yuan1z0825/nature-skills"
+    },
+    {
+      "repository": "emilkowalski/skills",
+      "stars": 44816,
+      "url": "https://github.com/emilkowalski/skills"
+    },
+    {
+      "repository": "VoltAgent/awesome-agent-skills",
+      "stars": 35442,
+      "url": "https://github.com/VoltAgent/awesome-agent-skills"
+    },
+    {
+      "repository": "mukul975/Anthropic-Cybersecurity-Skills",
+      "stars": 34104,
+      "url": "https://github.com/mukul975/Anthropic-Cybersecurity-Skills"
+    },
+    {
+      "repository": "vercel-labs/skills",
+      "stars": 33577,
+      "url": "https://github.com/vercel-labs/skills"
+    },
+    {
+      "repository": "vercel-labs/agent-skills",
+      "stars": 32136,
+      "url": "https://github.com/vercel-labs/agent-skills"
+    },
+    {
+      "repository": "openai/skills",
+      "stars": 27965,
+      "url": "https://github.com/openai/skills"
+    },
+    {
+      "repository": "alirezarezvani/claude-skills",
+      "stars": 27937,
+      "url": "https://github.com/alirezarezvani/claude-skills"
+    },
+    {
+      "repository": "phuryn/pm-skills",
+      "stars": 26862,
+      "url": "https://github.com/phuryn/pm-skills"
+    },
+    {
+      "repository": "JimLiu/baoyu-skills",
+      "stars": 26498,
+      "url": "https://github.com/JimLiu/baoyu-skills"
+    },
+    {
+      "repository": "KKKKhazix/khazix-skills",
+      "stars": 21272,
+      "url": "https://github.com/KKKKhazix/khazix-skills"
+    },
+    {
+      "repository": "google/skills",
+      "stars": 21093,
+      "url": "https://github.com/google/skills"
+    },
+    {
+      "repository": "NVIDIA/SkillSpector",
+      "stars": 19803,
+      "url": "https://github.com/NVIDIA/SkillSpector"
+    },
+    {
+      "repository": "muratcankoylan/Agent-Skills-for-Context-Engineering",
+      "stars": 18097,
+      "url": "https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering"
+    },
+    {
+      "repository": "composio-community/awesome-codex-skills",
+      "stars": 16833,
+      "url": "https://github.com/composio-community/awesome-codex-skills"
+    },
+    {
+      "repository": "greensock/gsap-skills",
+      "stars": 16102,
+      "url": "https://github.com/greensock/gsap-skills"
+    },
+    {
+      "repository": "travisvn/awesome-claude-skills",
+      "stars": 15337,
+      "url": "https://github.com/travisvn/awesome-claude-skills"
+    },
+    {
+      "repository": "MiniMax-AI/skills",
+      "stars": 13679,
+      "url": "https://github.com/MiniMax-AI/skills"
+    },
+    {
+      "repository": "Orchestra-Research/AI-Research-SKILLs",
+      "stars": 13399,
+      "url": "https://github.com/Orchestra-Research/AI-Research-SKILLs"
+    },
+    {
+      "repository": "ConardLi/garden-skills",
+      "stars": 12796,
+      "url": "https://github.com/ConardLi/garden-skills"
+    },
+    {
+      "repository": "Imbad0202/academic-research-skills-codex",
+      "stars": 12449,
+      "url": "https://github.com/Imbad0202/academic-research-skills-codex"
+    },
+    {
+      "repository": "trimstray/test-your-sysadmin-skills",
+      "stars": 11876,
+      "url": "https://github.com/trimstray/test-your-sysadmin-skills"
+    },
+    {
+      "repository": "Jeffallan/claude-skills",
+      "stars": 11801,
+      "url": "https://github.com/Jeffallan/claude-skills"
+    },
+    {
+      "repository": "huggingface/skills",
+      "stars": 11150,
+      "url": "https://github.com/huggingface/skills"
+    },
+    {
+      "repository": "slavingia/skills",
+      "stars": 10858,
+      "url": "https://github.com/slavingia/skills"
+    },
+    {
+      "repository": "skills/introduction-to-github",
+      "stars": 10630,
+      "url": "https://github.com/skills/introduction-to-github"
+    },
+    {
+      "repository": "BehiSecc/awesome-claude-skills",
+      "stars": 10226,
+      "url": "https://github.com/BehiSecc/awesome-claude-skills"
+    },
+    {
+      "repository": "ibelick/ui-skills",
+      "stars": 9564,
+      "url": "https://github.com/ibelick/ui-skills"
+    },
+    {
+      "repository": "HKUSTDial/Supervisor-Skills",
+      "stars": 8742,
+      "url": "https://github.com/HKUSTDial/Supervisor-Skills"
+    },
+    {
+      "repository": "google-labs-code/stitch-skills",
+      "stars": 8464,
+      "url": "https://github.com/google-labs-code/stitch-skills"
+    }
+  ],
+  "web_queries": [
+    "site:github.com skills product manager marketing skills stars",
+    "site:github.com agent skills frontend backend testing UI UX popular",
+    "site:github.com marketingskills coreyhaines31",
+    "site:github.com pm-skills phuryn",
+    "site:github.com superpowers obra",
+    "site:github.com agent-skills addyosmani"
+  ]
+}

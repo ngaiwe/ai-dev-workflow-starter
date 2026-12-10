@@ -1,0 +1,138 @@
+[
+  {
+    "path": "~/.ai-workflow-brain/skills/dev-team/SKILL.md",
+    "sha256": "3f57f85cc5a33c21485984cc7b39a266d78c60c114fbca737b58b85bc0047593"
+  },
+  {
+    "path": "~/.ai-workflow-brain/skills/dev-team/agents/openai.yaml",
+    "sha256": "a79feeb13d5a5bafb25634e13665d051e5e032e0ad7b63a88ce0c0a37801f7ca"
+  },
+  {
+    "path": "~/.ai-workflow-brain/skills/expert-product/SKILL.md",
+    "sha256": "cdc2392078af5cc85eb6780506af6de60edef35b8aeccef2ae6127a533685815"
+  },
+  {
+    "path": "~/.ai-workflow-brain/skills/expert-product/agents/openai.yaml",
+    "sha256": "bcfcfc437c2cc55820a61fd2527db55c346e4b9599fc6d3002681eef68a2766b"
+  },
+  {
+    "path": "~/.ai-workflow-brain/skills/expert-product/references/handbook.md",
+    "sha256": "90171810713e85f3a2c689996ecff85d60a3788e534381072db5254d1abbbbd5"
+  },
+  {
+    "path": "~/.ai-workflow-brain/skills/expert-product/references/expert-methods.md",
+    "sha256": "56528331c169437eb830d8306d16a25cdf70eb1f441598495a9921ddf25fbb55"
+  },
+  {
+    "path": "~/.ai-workflow-brain/skills/expert-operations/SKILL.md",
+    "sha256": "66a2e6f27b5b75ac50ca9e97c7d5d9dd25852523d0c60a1ae5a0e253a40e2f39"
+  },
+  {
+    "path": "~/.ai-workflow-brain/skills/expert-operations/agents/openai.yaml",
+    "sha256": "47330bc4627ad11752995d4132ee26228067c39f965c4f3bb1ecea90345e3819"
+  },
+  {
+    "path": "~/.ai-workflow-brain/skills/expert-operations/references/handbook.md",
+    "sha256": "377fe73f63466e3193c0ac9e02353a3860d7a94f77a5ee82d33d2a2c1922a8ed"
+  },
+  {
+    "path": "~/.ai-workflow-brain/skills/expert-operations/references/expert-methods.md",
+    "sha256": "bfad06b4ab188e5d433e5c5d739ff79a5724f00a997268e9d0b0eb399db9e882"
+  },
+  {
+    "path": "~/.ai-workflow-brain/skills/expert-ui/SKILL.md",
+    "sha256": "cddc6e1f8034629bdcbb790aba5fea114b3606694c5976e35ff00cbc1538521c"
+  },
+  {
+    "path": "~/.ai-workflow-brain/skills/expert-ui/agents/openai.yaml",
+    "sha256": "af160c524dbd61e3aef9bb3c1f0060db7a95846661023504357fffcfd36264a6"
+  },
+  {
+    "path": "~/.ai-workflow-brain/skills/expert-ui/references/handbook.md",
+    "sha256": "22f2ad2d5ac123ced10d5cc367fb46c0172b3d7988b02ff4e352aa2ba5dc64f2"
+  },
+  {
+    "path": "~/.ai-workflow-brain/skills/expert-ui/references/expert-methods.md",
+    "sha256": "9528f7a00a6b3b2453329075abc1c04420ca22f34348a09586b5a6b09353ed7f"
+  },
+  {
+    "path": "~/.ai-workflow-brain/skills/expert-frontend/SKILL.md",
+    "sha256": "067e187b141e0a3610101842a3c5b94f5d6fac103a84b3c14ff3cbf1eab07166"
+  },
+  {
+    "path": "~/.ai-workflow-brain/skills/expert-frontend/agents/openai.yaml",
+    "sha256": "d31cfd5b34eb5127209371b31c527ecbdbe78a43228a3b43c4461d4b6b5d69cb"
+  },
+  {
+    "path": "~/.ai-workflow-brain/skills/expert-frontend/references/handbook.md",
+    "sha256": "091d062b71a23e8877a8eb0f7d4106fb6e3397297cf945248241e4d55713b23d"
+  },
+  {
+    "path": "~/.ai-workflow-brain/skills/expert-frontend/references/expert-methods.md",
+    "sha256": "58ce9c90e72e50de6ebe4f25c6e228a5d2613b0686fc1b2878b9cf960160e69c"
+  },
+  {
+    "path": "~/.ai-workflow-brain/skills/expert-backend/SKILL.md",
+    "sha256": "40a48de27200d75b0ecb37f8b9121641d6ad746219dd85da3389fdf53d6f606e"
+  },
+  {
+    "path": "~/.ai-workflow-brain/skills/expert-backend/agents/openai.yaml",
+    "sha256": "1fe8d2f777e2c8c56638f707829c43b717de0c95a86ac7edf7de44eeadb5b71e"
+  },
+  {
+    "path": "~/.ai-workflow-brain/skills/expert-backend/references/handbook.md",
+    "sha256": "64dcd10308586dfba3488a7b632e4f2976b879f34ce6e4752fcfc17f6226d4ca"
+  },
+  {
+    "path": "~/.ai-workflow-brain/skills/expert-backend/references/expert-methods.md",
+    "sha256": "5d2b92f7d240fe12ec07dd746ab274034eab6171aaeba3537da59947237af3c7"
+  },
+  {
+    "path": "~/.ai-workflow-brain/skills/expert-qa/SKILL.md",
+    "sha256": "d7c3d6273365f26ea5663a415f4b403335ef792978bdb91c8c58ac571b776339"
+  },
+  {
+    "path": "~/.ai-workflow-brain/skills/expert-qa/agents/openai.yaml",
+    "sha256": "2818be59a63139934a477bcbcd1b5295e1aa314cf56db124cade38287928c143"
+  },
+  {
+    "path": "~/.ai-workflow-brain/skills/expert-qa/references/handbook.md",
+    "sha256": "20ec64e9e274764879a6a47f87c38fd62d5025933bbeba06bcc45dbc5f94cf86"
+  },
+  {
+    "path": "~/.ai-workflow-brain/skills/expert-qa/references/expert-methods.md",
+    "sha256": "9f040f95b6f07b65d9999d379a262e53c330d4f5caa14bb09b18636bad37e738"
+  },
+  {
+    "path": "~/.ai-workflow-brain/agents/dev_backend.toml",
+    "sha256": "6f517f925f652cc481f475b7b44f2b1f62092db74a27e335fe9b1dae3ccbd9ad"
+  },
+  {
+    "path": "~/.ai-workflow-brain/agents/dev_ui.toml",
+    "sha256": "ae98241ef937ee1a6c003956d8db74e6a7361df57cf52194c531c6b1df3db507"
+  },
+  {
+    "path": "~/.ai-workflow-brain/agents/dev_product_manager.toml",
+    "sha256": "3c0a3c0b63267b07d4261e224976657e3b14aadd87d27acb71d4c761ab4c61c9"
+  },
+  {
+    "path": "~/.ai-workflow-brain/agents/dev_operations.toml",
+    "sha256": "2fd71d8dce50dd7399469ca254c4f5c9ec714ab37ad7ccd18b2853c041034799"
+  },
+  {
+    "path": "~/.ai-workflow-brain/agents/dev_qa.toml",
+    "sha256": "b2f34c017137024e58f562466a7bc49e9e10929176b5a076060fdcd56bd8365e"
+  },
+  {
+    "path": "~/.ai-workflow-brain/agents/dev_frontend.toml",
+    "sha256": "0f9bc3aa1103f1216ecdfd1aa4433f2cf23946918e3123f4840ebb9a0bbd1232"
+  },
+  {
+    "path": "~/.ai-workflow-brain/skills/dev-team/references/delivery-contracts.md",
+    "sha256": "9a877de0e100baae741bd572a36fdca9299fe6e6249f436cc25abd31a2a56405"
+  },
+  {
+    "path": "~/.ai-workflow-brain/skills/dev-team/assets/team-record.md",
+    "sha256": "4043b02dcae15705a96c4bb2f7e4c195645190b67290b351ad9ada005f3558c8"
+  }
+]

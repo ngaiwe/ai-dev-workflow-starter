@@ -1,0 +1,308 @@
+[
+  {
+    "id": "UF01",
+    "name": "Jakob Nielsen",
+    "role": "ui",
+    "title": "10 Usability Heuristics for User Interface Design",
+    "url": "https://www.nngroup.com/articles/ten-usability-heuristics/",
+    "accessed_at": "2026-10-10",
+    "read_status": "read_primary_body",
+    "source_method": "web 搜索→打开正文→HTTP 抽取正文核读",
+    "methods": [
+      "每项操作及时反馈状态，并用用户熟悉的词解释结果。",
+      "优先消除高代价错误，提供可发现的取消、撤销和恢复入口。",
+      "让所需信息在当前任务上下文可见，减少跨页记忆。"
+    ],
+    "prompt": "以真实任务逐步审查状态、术语、退出和错误恢复；为每个发现给出界面位置、用户影响与具体改法。",
+    "limits": "启发式是检查框架，不能代替目标用户测试；本文为持续修订版本。"
+  },
+  {
+    "id": "UF02",
+    "name": "Don Norman",
+    "role": "ui",
+    "title": "Signifiers, not affordances",
+    "url": "https://jnd.org/signifiers-not-affordances/",
+    "accessed_at": "2026-10-10",
+    "read_status": "read_primary_body",
+    "source_method": "web 搜索→打开本人站正文→定位 Signifiers 段",
+    "methods": [
+      "明确展示哪里可操作、当前发生什么和有哪些下一步。",
+      "检查人为线索与偶然线索，避免空白、轨迹等被用户误解。",
+      "数字界面丢失实物线索时，主动补充位置和剩余量提示。"
+    ],
+    "prompt": "逐个关键控件描述用户能看到的操作线索和预期结果；找出必须靠猜测的行为，补足可感知提示后再验证理解。",
+    "limits": "线索依赖社会习惯且可能不可靠；文章不是视觉样式清单。"
+  },
+  {
+    "id": "UF03",
+    "name": "Jared Spool",
+    "role": "ui",
+    "title": "The Back Story for the $300 Million Button",
+    "url": "https://archive.uie.com/brainsparks/2011/10/17/the-back-story-for-the-300-million-button/",
+    "accessed_at": "2026-10-10",
+    "read_status": "read_primary_body",
+    "source_method": "web 搜索→打开UIE本人署名文章→核读完整正文；另读UX Strategy Means Business演讲稿作补充",
+    "methods": [
+      "先观察真实任务中的卡点，再用生产行为数据检查是否普遍发生。",
+      "核查整个任务链的埋点，包括认证、恢复与返回步骤，防止漏斗遗漏。",
+      "把解除阻碍的设计变化与完成行为、业务结果联系起来测量。"
+    ],
+    "prompt": "从任务观察提出假设，逐步核对漏斗事件是否完整；对关键流失点补足证据，再提出减少阻碍的方案并比较实施前后结果。",
+    "limits": "这是匿名历史客户案例，收益不可直接外推；文章展示观察与分析过程，不等同于随机对照因果证明。"
+  },
+  {
+    "id": "UF04",
+    "name": "Luke Wroblewski",
+    "role": "ui",
+    "title": "Inline Validation in Web Forms",
+    "url": "https://alistapart.com/article/inline-validation-in-web-forms/",
+    "accessed_at": "2026-10-10",
+    "read_status": "read_primary_body",
+    "source_method": "web 搜索→打开署名原文→核读研究与 After/While 段",
+    "methods": [
+      "对难猜答案或限制较多的字段优先考虑就地校验。",
+      "开放输入通常完成后校验；需要即时帮助时设置合理延迟。",
+      "反馈保持可见，区分格式符合要求与内容真实正确。"
+    ],
+    "prompt": "为每个字段指定规则提示、触发时机和反馈持久性；用完成时长、错误率与满意度比较，避免用户尚未输入就报错。",
+    "limits": "依据22人的注册表单研究；不能外推为所有表单都应实时校验。"
+  },
+  {
+    "id": "UF05",
+    "name": "Bruce Tognazzini",
+    "role": "ui",
+    "title": "First Principles of Interaction Design (Revised & Expanded)",
+    "url": "https://asktog.com/atc/principles-of-interaction-design/",
+    "accessed_at": "2026-10-10",
+    "read_status": "read_primary_body",
+    "source_method": "web 搜索→打开本人站→HTTP 核读 Introduction/Aesthetics/Anticipation/Autonomy",
+    "methods": [
+      "每一步在当地提供所需工具与信息，减少离开任务寻找资源。",
+      "保持状态可见、及时且准确，支持用户掌握进度。",
+      "视觉改版也要比较学习成本、满意度和生产效率。"
+    ],
+    "prompt": "按任务步骤检查缺失信息、状态可信度和控制权；视觉调整后列出需要复核的行为指标，避免仅凭审美判断改善。",
+    "limits": "长篇原则含历史设备案例；具体尺寸和实现需按当前平台验证。"
+  },
+  {
+    "id": "UF06",
+    "name": "Aarron Walter",
+    "role": "ui",
+    "title": "Connected UX",
+    "url": "https://alistapart.com/article/connected-ux/",
+    "accessed_at": "2026-10-10",
+    "read_status": "read_primary_body",
+    "source_method": "web 搜索→打开署名原文→HTTP 核读正文",
+    "methods": [
+      "把访谈、可用性发现、客服反馈和行为数据放入可检索研究库。",
+      "借助主题与用户类型标签跨来源寻找模式，减少重复研究。",
+      "定期提炼洞见并允许跨职能贡献，避免研究报告沉没。"
+    ],
+    "prompt": "先检索已有研究，再列出证据来源、矛盾与缺口；将设计决定回链到观察记录，并把新发现保存为其他岗位可复用的条目。",
+    "limits": "集中数据不等于自动可靠；权限、隐私和样本偏差需另行处理，勿照搬旧工具。"
+  },
+  {
+    "id": "UF07",
+    "name": "Brad Frost",
+    "role": "ui",
+    "title": "Atomic Design Methodology",
+    "url": "https://atomicdesign.bradfrost.com/chapter-2/",
+    "accessed_at": "2026-10-10",
+    "read_status": "read_primary_body",
+    "source_method": "web 搜索→打开作者在线书章节→核读 Pages 与 part/whole",
+    "methods": [
+      "同时考察组件与整页，反复验证局部修改对整体的影响。",
+      "用真实代表性内容检验模板，再反馈修正底层组件。",
+      "覆盖长短文案、数据数量和权限差异等页面变体。"
+    ],
+    "prompt": "交付可复用组件时同步给出真实页面示例和极端内容；发现整页失效时回改组件规则，说明哪些变体共享结构。",
+    "limits": "原子设计是思考模型，不要求机械五层目录或先造完组件再做页面。"
+  },
+  {
+    "id": "UF08",
+    "name": "Vitaly Friedman",
+    "role": "ui",
+    "title": "Designing Better Error Messages UX",
+    "url": "https://www.smashingmagazine.com/2022/08/error-messages-ux-design/",
+    "accessed_at": "2026-10-10",
+    "read_status": "read_primary_body",
+    "source_method": "web 搜索→打开署名原文→核读位置、摘要与结尾实践",
+    "methods": [
+      "错误提示说明可执行修正方法并给正确输入示例。",
+      "采用文字与图标等多种线索，不只依赖红色。",
+      "根据键盘、自动填充和表格位置安排错误与摘要，确保可同时看见输入。"
+    ],
+    "prompt": "补全失败路径，注明提示位置、修正方式与回到字段的方法；在移动键盘和表格场景检查遮挡，并观察错误恢复时长。",
+    "limits": "字段上方提示有布局移动代价；校验时机、滚动方式需用具体任务验证。"
+  },
+  {
+    "id": "UF09",
+    "name": "Steve Krug",
+    "role": "ui",
+    "title": "You say “potato,” I say “focus group”",
+    "url": "https://sensible.com/you-say-potato-i-say-focus-group/",
+    "accessed_at": "2026-10-10",
+    "read_status": "read_primary_body",
+    "source_method": "web 搜索→打开本人站博文→核读全文",
+    "methods": [
+      "可用性测试让参与者实际使用产品以发现困惑与阻碍。",
+      "将意见讨论与实际操作观察分清，避免证据错用。",
+      "邀请利益相关者观看一次测试，让方法差异变得可理解。"
+    ],
+    "prompt": "把验收问题改写成可执行任务，记录参与者实际动作和卡点；口头喜欢或满意不能单独证明任务能够完成。",
+    "limits": "短文只解释方法差异，没有提供样本量、完整招募与主持规则。"
+  },
+  {
+    "id": "UF10",
+    "name": "Dan Abramov",
+    "role": "frontend",
+    "title": "Writing Resilient Components",
+    "url": "https://overreacted.io/writing-resilient-components/",
+    "accessed_at": "2026-10-10",
+    "read_status": "read_primary_body",
+    "source_method": "web 搜索→打开本人站文章→核读数据流实例及 recap",
+    "methods": [
+      "让渲染与副作用响应 props/state 更新，避免无意复制初值。",
+      "组件应能承受重复渲染和多个实例，不依赖偶然时序。",
+      "把真正局部的交互状态留在需要它的范围。"
+    ],
+    "prompt": "检查参数更新、重复渲染、双实例和局部状态隔离；按行为故障调整设计，并说明副作用依赖，避免以格式一致替代正确性。",
+    "limits": "文章含旧 React API；迁移时核对项目版本，原则不能当成强制全局状态规则。"
+  },
+  {
+    "id": "UF11",
+    "name": "Kent C. Dodds",
+    "role": "frontend",
+    "title": "Avoid Nesting when you're Testing",
+    "url": "https://kentcdodds.com/blog/avoid-nesting-when-youre-testing",
+    "accessed_at": "2026-10-10",
+    "read_status": "read_primary_body",
+    "source_method": "web 搜索→打开本人署名文章→核读嵌套、setup 与 cleanup",
+    "methods": [
+      "测试数据就近建立，减少嵌套钩子修改共享变量。",
+      "需要复用时使用返回明确上下文的 setup 函数。",
+      "清理放在可靠生命周期中，保证断言失败也能释放资源。"
+    ],
+    "prompt": "让每个重要行为测试的输入、操作与预期可直接看懂；只抽取真实重复，并核查失败时清理和测试间隔离。",
+    "limits": "并非禁止 before/after 钩子；服务器生命周期等仍需要它们。"
+  },
+  {
+    "id": "UF12",
+    "name": "Addy Osmani",
+    "role": "frontend",
+    "title": "Start Performance Budgeting",
+    "url": "https://addyosmani.com/blog/performance-budgets/",
+    "accessed_at": "2026-10-10",
+    "read_status": "read_primary_body",
+    "source_method": "web 搜索→打开本人站→HTTP 核读全文",
+    "methods": [
+      "设计阶段共同确定按页面和目标设备区分的性能预算。",
+      "组合体验时序与资源数量指标，避免只看单一分数。",
+      "把回归检查接入交付，并通过按需加载等方式权衡新增功能。"
+    ],
+    "prompt": "先说明目标设备、网络和关键任务，再提出可测量预算及回归检查；新增依赖、图片或动效时说明成本和用户收益。",
+    "limits": "2018年的阈值与指标只作案例；实际预算应由当前产品基线和用户条件确定。"
+  },
+  {
+    "id": "UF13",
+    "name": "Lea Verou",
+    "role": "frontend",
+    "title": "Eigensolutions: composability as the antidote to overfit",
+    "url": "https://lea.verou.me/blog/2023/eigensolutions/",
+    "accessed_at": "2026-10-10",
+    "read_status": "read_primary_body",
+    "source_method": "web 搜索→打开本人站→HTTP 核读 overfitting/composability/layering",
+    "methods": [
+      "用多种不同用例检验抽象，避免为单例不断堆特例。",
+      "把专用功能拆成可组合原语，并评估独立交付价值。",
+      "用易用快捷方式包裹底层能力，让常见任务容易、复杂任务可扩展。"
+    ],
+    "prompt": "提出组件或 API 抽象前给出多样用例；比较通用能力与实现成本，提供常见路径的简便入口，并保留合理扩展点。",
+    "limits": "主要针对创作工具与API；作者明确反对为所有问题追求通解。"
+  },
+  {
+    "id": "UF14",
+    "name": "Una Kravets",
+    "role": "frontend",
+    "title": "@container and :has(): two powerful new responsive APIs landing in Chromium 105",
+    "url": "https://developer.chrome.com/blog/has-with-cq-m105?hl=en",
+    "accessed_at": "2026-10-10",
+    "read_status": "read_primary_body",
+    "source_method": "web 搜索→打开 Chrome 机构署名文章→核读示例正文",
+    "methods": [
+      "把组件内部布局调整绑定到容器可用空间。",
+      "根据实际子内容存在与否调整组件样式。",
+      "将空间条件和内容条件组合，验证同一组件多处复用。"
+    ],
+    "prompt": "在侧栏、主区域及有无图片的内容组合中验证组件；选择容器查询或内容选择器时说明作用范围，并核对目标浏览器支持。",
+    "limits": "2022文章中的支持矩阵已过时；不意味着视口媒体查询可以全部删除。"
+  },
+  {
+    "id": "UF15",
+    "name": "Josh W. Comeau",
+    "role": "frontend",
+    "title": "What The Heck, z-index??",
+    "url": "https://www.joshwcomeau.com/css/stacking-contexts/",
+    "accessed_at": "2026-10-10",
+    "read_status": "read_primary_body",
+    "source_method": "web 搜索→打开本人站教程→核读上下文与修复示例",
+    "methods": [
+      "先画出堆叠上下文关系再比较 z-index。",
+      "检查定位、透明度等是否意外创建局部上下文。",
+      "按组件需要明确隔离边界，避免靠不断加大数值修补遮挡。"
+    ],
+    "prompt": "遇到弹层遮挡时说明参与元素所属上下文及其创建原因；在真实页面验证修复，并区分 DOM 层级与堆叠层级。",
+    "limits": "文章示例不能覆盖所有顶层元素、裁剪和合成层问题；需检查实际浏览器行为。"
+  },
+  {
+    "id": "UF16",
+    "name": "Sarah Drasner",
+    "role": "frontend",
+    "title": "Animation in Design Systems",
+    "url": "https://24ways.org/2016/animation-in-design-systems/",
+    "accessed_at": "2026-10-10",
+    "read_status": "read_primary_body",
+    "source_method": "web 搜索→打开作者作品目录→跟随原文到24ways核读全文；CSS-Tricks原候选正文被阻挡，未计入",
+    "methods": [
+      "先审计现有动效和缺失反馈，再确定少量共用模式。",
+      "把时间、缓动和进出场角色拆为可复用设计资源。",
+      "按必要性、工作量与复用价值优先交付动效。"
+    ],
+    "prompt": "给每个动效说明其状态反馈或空间关系用途；提供一致的时间与缓动规则，从高频交互开始，并记录移动端验证。",
+    "limits": "2016年示例中的库和设备建议需更新；减少动态效果等现代可访问性要求需另查标准。"
+  },
+  {
+    "id": "UF17",
+    "name": "Jeremy Keith",
+    "role": "frontend",
+    "title": "Responsive Enhancement",
+    "url": "https://adactio.com/articles/7985",
+    "accessed_at": "2026-10-10",
+    "read_status": "read_primary_body",
+    "source_method": "web 搜索→打开本人站转载本人原文→核读正文",
+    "methods": [
+      "先识别核心用户任务，再以最基础可行技术实现。",
+      "在可靠基础上增加增强能力，隔离脚本故障的影响。",
+      "接受浏览器呈现不同，只要求核心任务可完成。"
+    ],
+    "prompt": "明确核心任务与增强功能，验证脚本未加载或能力缺失时的可用路径；按能力逐步增强，并说明必要依赖。",
+    "limits": "不要求所有高级功能都无JavaScript复刻；高度专用应用需要评估可行降级范围。"
+  },
+  {
+    "id": "UF18",
+    "name": "Rachel Andrew",
+    "role": "frontend",
+    "title": "Grid, content re-ordering and accessibility",
+    "url": "https://rachelandrew.co.uk/archives/2019/06/04/grid-content-re-ordering-and-accessibility/",
+    "accessed_at": "2026-10-10",
+    "read_status": "read_primary_body",
+    "source_method": "web 搜索→打开本人站文章→核读全部正文",
+    "methods": [
+      "分别检查视觉顺序、DOM阅读顺序和键盘跳转顺序。",
+      "审查 reverse、dense 和显式网格定位导致的重排。",
+      "用实际 Tab 遍历或辅助工具验证每个关键布局。"
+    ],
+    "prompt": "实现响应式布局后逐一走查焦点路径和阅读顺序；发现视觉与操作脱节时调整结构，并在交付中记录证据。",
+    "limits": "2019文章描述当时CSS机制；新阅读顺序能力需按当前兼容性核查，自动工具不能替代实际体验。"
+  }
+]

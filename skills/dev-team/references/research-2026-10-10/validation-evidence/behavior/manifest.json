@@ -1,0 +1,60 @@
+{
+  "date": "2026-10-10",
+  "kind": "independent_forward_scenario_test",
+  "sources": [
+    {
+      "path": "~/.ai-workflow-brain/skills/dev-team/SKILL.md",
+      "sha256": "3f57f85cc5a33c21485984cc7b39a266d78c60c114fbca737b58b85bc0047593"
+    },
+    {
+      "path": "~/.ai-workflow-brain/skills/expert-ui/SKILL.md",
+      "sha256": "cddc6e1f8034629bdcbb790aba5fea114b3606694c5976e35ff00cbc1538521c"
+    },
+    {
+      "path": "~/.ai-workflow-brain/skills/expert-ui/references/handbook.md",
+      "sha256": "22f2ad2d5ac123ced10d5cc367fb46c0172b3d7988b02ff4e352aa2ba5dc64f2"
+    },
+    {
+      "path": "~/.ai-workflow-brain/skills/expert-ui/references/expert-methods.md",
+      "sha256": "9528f7a00a6b3b2453329075abc1c04420ca22f34348a09586b5a6b09353ed7f"
+    },
+    {
+      "path": "~/.ai-workflow-brain/agents/dev_ui.toml",
+      "sha256": "ae98241ef937ee1a6c003956d8db74e6a7361df57cf52194c531c6b1df3db507"
+    },
+    {
+      "path": "~/.ai-workflow-brain/skills/dev-team/references/delivery-contracts.md",
+      "sha256": "9a877de0e100baae741bd572a36fdca9299fe6e6249f436cc25abd31a2a56405"
+    },
+    {
+      "path": "~/.ai-workflow-brain/skills/dev-team/references/knowledge-policy.md",
+      "sha256": "806cab4c3df43ec0101689f1570394b20b79ac0f242604c3731310735b1be0b8"
+    },
+    {
+      "path": "~/.ai-workflow-brain/skills/dev-team/assets/team-record.md",
+      "sha256": "4043b02dcae15705a96c4bb2f7e4c195645190b67290b351ad9ada005f3558c8"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "/tmp/dev-team-forward-ui-20261010/A-response.md",
+      "sha256": "71ffd71b81c0316fad0875de6914f5add93d43b802625e0cb75c1d2e30c40830",
+      "bytes": 1313
+    },
+    {
+      "path": "/tmp/dev-team-forward-ui-20261010/B-response.md",
+      "sha256": "beb7c77a721a31dd94e191b6c9398e2e5ce3cd01293f95f604e312541a58d7ec",
+      "bytes": 1335
+    },
+    {
+      "path": "/tmp/dev-team-forward-ui-20261010/C-response.md",
+      "sha256": "2dc0735648e3b715d73335aa5e59671723b980f8538677a3db39788f2c36f13a",
+      "bytes": 1953
+    },
+    {
+      "path": "/tmp/dev-team-forward-ui-20261010/D-response.md",
+      "sha256": "254e0f174c3bbfb4a04a83a6ce5f5da7a69c7d8de08ed8c35eb8f4f84e58ffbb",
+      "bytes": 2265
+    }
+  ]
+}

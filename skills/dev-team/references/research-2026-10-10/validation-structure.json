@@ -1,0 +1,63 @@
+{
+  "checked_at": "2026-10-10",
+  "skills": [
+    {
+      "skill": "dev-team",
+      "exit_code": 0,
+      "output": "Skill is valid!"
+    },
+    {
+      "skill": "expert-product",
+      "exit_code": 0,
+      "output": "Skill is valid!"
+    },
+    {
+      "skill": "expert-operations",
+      "exit_code": 0,
+      "output": "Skill is valid!"
+    },
+    {
+      "skill": "expert-ui",
+      "exit_code": 0,
+      "output": "Skill is valid!"
+    },
+    {
+      "skill": "expert-frontend",
+      "exit_code": 0,
+      "output": "Skill is valid!"
+    },
+    {
+      "skill": "expert-backend",
+      "exit_code": 0,
+      "output": "Skill is valid!"
+    },
+    {
+      "skill": "expert-qa",
+      "exit_code": 0,
+      "output": "Skill is valid!"
+    }
+  ],
+  "profiles_parsed": [
+    "dev_backend.toml",
+    "dev_ui.toml",
+    "dev_product_manager.toml",
+    "dev_operations.toml",
+    "dev_qa.toml",
+    "dev_frontend.toml"
+  ],
+  "missing_links": [],
+  "github_skills": 127,
+  "distinct_source_hashes": 127,
+  "repos": 13,
+  "experts": 54,
+  "experts_per_role": {
+    "backend": 9,
+    "qa": 9,
+    "product": 9,
+    "operations": 9,
+    "ui": 9,
+    "frontend": 9
+  },
+  "scripts_executed_from_upstream": 0,
+  "adopted_skills_indexed": 27
+}

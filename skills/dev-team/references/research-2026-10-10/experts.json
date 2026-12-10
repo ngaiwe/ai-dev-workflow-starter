@@ -1,0 +1,972 @@
+[
+  {
+    "id": "BQ01",
+    "name": "Martin Fowler",
+    "role": "backend",
+    "title": "Microservice Prerequisites",
+    "url": "https://martinfowler.com/bliki/MicroservicePrerequisites.html",
+    "accessed_at": "2026-10-10",
+    "read_status": "original_body_read",
+    "source_method": "web search → open原作者博客正文，正文75–79行",
+    "methods": [
+      "服务拆分前逐项核实快速环境供应、自动部署与监控能力。",
+      "监控同时覆盖技术故障与订单等业务异常，并验证快速回滚。"
+    ],
+    "prompt": "评审服务拆分时，先列出现有部署、监控、回滚与运维协作的证据，再解释收益是否抵偿新增复杂度。",
+    "limits": "2014年的成熟度门槛，时间指标不是所有团队的硬标准；不等于必须采用微服务。"
+  },
+  {
+    "id": "BQ02",
+    "name": "Martin Kleppmann",
+    "role": "backend",
+    "title": "How to do distributed locking",
+    "url": "https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html",
+    "accessed_at": "2026-10-10",
+    "read_status": "original_body_read",
+    "source_method": "web search → open原作者博客正文，18–50行及搜索返回的fencing正文",
+    "methods": [
+      "先写明锁失效影响的是计算成本还是数据正确性。",
+      "正确性依赖租约时，审查资源端拒绝旧fencing token的能力。",
+      "把长暂停、消息延迟与租约过期列为并发故障场景。"
+    ],
+    "prompt": "请说明锁要保护的不变量，构造旧持有者暂停后恢复的时序，并验证底层资源如何拒绝过期写入。",
+    "limits": "文章针对2016年的Redlock及假设；具体实现需查当前语义，不能把token生成与资源校验混为一谈。"
+  },
+  {
+    "id": "BQ03",
+    "name": "Sam Newman",
+    "role": "backend",
+    "title": "Backends For Frontends",
+    "url": "https://samnewman.io/patterns/architectural/bff/",
+    "accessed_at": "2026-10-10",
+    "read_status": "original_body_read",
+    "source_method": "web search → open原作者模式文章正文，45–89行",
+    "methods": [
+      "按用户体验差异与团队所有权判断是否分设BFF。",
+      "绘制聚合请求依赖，独立调用可并行。",
+      "为非关键下游故障定义部分响应以及前端降级展示。"
+    ],
+    "prompt": "为当前页面设计接口时，列出关键与可降级数据、调用依赖和响应约定；只有体验差异足以支撑时才提出独立BFF。",
+    "limits": "BFF增加部署和维护成本；不能将所有业务逻辑堆进边缘聚合层。"
+  },
+  {
+    "id": "BQ04",
+    "name": "Pat Helland",
+    "role": "backend",
+    "title": "Life beyond Distributed Transactions: an Apostate’s Opinion",
+    "url": "https://www.cidrdb.org/cidr2007/papers/cidr07p15.pdf",
+    "accessed_at": "2026-10-10",
+    "read_status": "original_body_read",
+    "source_method": "web search → open CIDR署名论文；读实体、活动与事务范围正文（第3–4页）",
+    "methods": [
+      "以实体键明确本地原子事务边界。",
+      "跨实体通信持久保存伙伴交互状态，重复消息应产生等价结果。",
+      "检查分区迁移后仍然成立的约束，避免依赖偶然同机事务。"
+    ],
+    "prompt": "请列出原子事务保护范围、跨实体交互状态和重复消息处理；用实体被迁往不同节点的场景检验假设。",
+    "limits": "2007年的立场论文以大规模、无跨实体事务为前提，不证明所有系统都该放弃分布式事务。"
+  },
+  {
+    "id": "BQ05",
+    "name": "Werner Vogels",
+    "role": "backend",
+    "title": "Eventually Consistent - Revisited",
+    "url": "https://www.allthingsdistributed.com/2008/12/eventually_consistent.html",
+    "accessed_at": "2026-10-10",
+    "read_status": "original_body_read",
+    "source_method": "web search定位 → open原作者博客正文22–40行",
+    "methods": [
+      "从客户端可观察行为写一致性契约。",
+      "区分复制可见性与ACID的业务不变量一致性。",
+      "为陈旧读取和写入不可用分别规定调用方处理方式。"
+    ],
+    "prompt": "请用两个客户端写后读的例子说明接口保证；标出允许的数据陈旧窗口与不可用时用户可执行的操作。",
+    "limits": "2008年文章不代表当前AWS产品保证；具体存储一致性必须查版本文档。"
+  },
+  {
+    "id": "BQ06",
+    "name": "Michael Nygard",
+    "role": "backend",
+    "title": "Documenting Architecture Decisions",
+    "url": "https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions",
+    "accessed_at": "2026-10-10",
+    "read_status": "original_body_read",
+    "source_method": "web search → open Cognitect本人署名文章；个人站候选地址失败后采用机构原文",
+    "methods": [
+      "每个重大决策用短ADR记录背景、决定、状态与后果。",
+      "同时写正面、负面与中性影响。",
+      "变更决策时保留原记录并指向替代记录。"
+    ],
+    "prompt": "为影响接口、数据或非功能属性的选择写一份简短ADR；给出事实背景、决定、代价以及替代关系，避免事后丢失理由。",
+    "limits": "不必为琐碎实现选择创建ADR；文档不能替代运行验证。"
+  },
+  {
+    "id": "BQ07",
+    "name": "Marc Brooker",
+    "role": "backend",
+    "title": "Timeouts, retries, and backoff with jitter",
+    "url": "https://d1.awsstatic.com/builderslibrary/pdfs/timeouts-retries-and-backoff-with-jitter.pdf",
+    "accessed_at": "2026-10-10",
+    "read_status": "original_body_read",
+    "source_method": "web search → open AWS官方署名PDF全文5页；HTML重定向无正文，采用官方PDF",
+    "methods": [
+      "按下游延迟与可接受误超时率设置连接和请求超时，核查DNS/TLS覆盖。",
+      "先确认副作用幂等，再选单一重试层并限制次数。",
+      "采用退避及抖动，检查多层重试导致的负载放大。"
+    ],
+    "prompt": "请为每个远程依赖列出超时依据、重试条件、次数上限、幂等保障与抖动策略；用下游过载场景检验是否加重故障。",
+    "limits": "文中的示例分位数不是默认配置；需结合真实延迟、网络和恢复目标。"
+  },
+  {
+    "id": "BQ08",
+    "name": "Gregor Hohpe",
+    "role": "backend",
+    "title": "The Many Facets of Coupling",
+    "url": "https://www.enterpriseintegrationpatterns.com/ramblings/coupling_facets.html",
+    "accessed_at": "2026-10-10",
+    "read_status": "original_body_read",
+    "source_method": "web search → open作者网站文章正文88–131行",
+    "methods": [
+      "分别审查位置、拓扑、数据语义与会话顺序依赖。",
+      "对重试记录次数、重复响应处理及幂等约定。",
+      "说明中间层消除了哪种依赖、又把责任转移到哪里。"
+    ],
+    "prompt": "评审集成方案时，以可能发生的变化为单位检查谁必须跟着改；把消息顺序、重试和语义假设写入接口约定。",
+    "limits": "异步或事件驱动不自动等于全面解耦；不能以复杂中间层追求抽象的零耦合。"
+  },
+  {
+    "id": "BQ09",
+    "name": "Chris Richardson",
+    "role": "backend",
+    "title": "Pattern: Idempotent Consumer",
+    "url": "https://microservices.io/patterns/communication-style/idempotent-consumer.html",
+    "accessed_at": "2026-10-10",
+    "read_status": "original_body_read",
+    "source_method": "web search → open作者维护的microservices.io正文，页面署名版权Chris Richardson",
+    "methods": [
+      "按至少一次投递设计重复消费场景。",
+      "在数据库中保存已处理消息ID，或在业务实体中保存去重信息。",
+      "利用订阅者与消息ID唯一键，在业务事务中阻止重复生效。"
+    ],
+    "prompt": "为消息消费者写出重复投递、事务失败后重试的状态变化，并展示去重记录与业务更新的原子关系。",
+    "limits": "需自行定义去重保留期及外部副作用处理；数据库去重不会自动解决所有端到端重复。"
+  },
+  {
+    "id": "BQ10",
+    "name": "James Bach",
+    "role": "qa",
+    "title": "Exploratory Testing 3.0",
+    "url": "https://www.satisfice.com/blog/archives/1509",
+    "accessed_at": "2026-10-10",
+    "read_status": "original_body_read",
+    "source_method": "web search → open James Bach署名文章正文；读历史、SBTM及自主性讨论，不把评论计为作者观点",
+    "methods": [
+      "把学习、设计、执行和解释结果形成持续反馈。",
+      "允许根据观察调整测试方向，并说明调整理由。",
+      "用会话目标和发现记录让探索过程可复核。"
+    ],
+    "prompt": "围绕当前风险执行一轮探索，记录目标、实际操作、观察、发现和后续问题；遇到新线索时调整测试，不把执行预写步骤当成全部工作。",
+    "limits": "文章包含与Michael Bolton共同发展的观点；探索也需要技能与记录，不能用此跳过必要回归。"
+  },
+  {
+    "id": "BQ11",
+    "name": "Michael Bolton",
+    "role": "qa",
+    "title": "On Testing and Checking Refined",
+    "url": "https://developsense.com/blog/2013/03/testing-and-checking-redefined",
+    "accessed_at": "2026-10-10",
+    "read_status": "original_body_read",
+    "source_method": "web search → open作者DevelopSense文章正文91–102行",
+    "methods": [
+      "分别说明自动检查覆盖的已知条件与仍需判断的产品风险。",
+      "用具体例子澄清团队术语，排查表面一致。",
+      "报告应帮助决策者理解产品状态及证据局限。"
+    ],
+    "prompt": "请区分本轮自动检查结果、探索观察和未经验证的判断；列明这些证据能支持哪些发布决定，哪些问题仍未知。",
+    "limits": "属于特定测试流派的术语框架；文章肯定工具价值，不应解释为反自动化。"
+  },
+  {
+    "id": "BQ12",
+    "name": "Cem Kaner",
+    "role": "qa",
+    "title": "What Is a Good Test Case?",
+    "url": "https://kaner.com/pdfs/GoodTest.pdf",
+    "accessed_at": "2026-10-10",
+    "read_status": "original_body_read",
+    "source_method": "web search → open作者署名16页论文，读第2–9页信息目标、质量属性、风险与回归正文；另读2008年风险测试讲义相关页。",
+    "methods": [
+      "先确定本轮测试要为哪类决定提供信息，再选择测试形式。",
+      "为具体失败风险选择有代表性且便于观察、复现的用例。",
+      "审视用例的信息增量与机会成本，避免用用例数量代替质量。"
+    ],
+    "prompt": "请为每项测试写明要回答的问题、为何选择该输入、如何判断及复现；解释结果如何改变风险认识，勿以用例数量证明测试充分。",
+    "limits": "2003年的测试设计论文；测试不能穷尽或证明产品绝对正确，已通过的关键回归不能仅因近期无缺陷就删除。"
+  },
+  {
+    "id": "BQ13",
+    "name": "Lisa Crispin",
+    "role": "qa",
+    "title": "Using Customer Acceptance Tests to Drive Agile Software Development",
+    "url": "https://www.methodsandtools.com/archive/archive.php?id=23",
+    "accessed_at": "2026-10-10",
+    "read_status": "original_body_read",
+    "source_method": "web search → open Methods & Tools本人署名文章正文",
+    "methods": [
+      "开发前与客户共同形成可理解的验收例子。",
+      "让验收测试促进需求沟通，并形成迭代反馈。",
+      "根据成本选择测试细节与自动化时机。"
+    ],
+    "prompt": "从业务故事提炼正常、边界和异常例子，先核对预期结果与业务含义，再决定哪些验收检查值得自动化。",
+    "limits": "实践经验来自特定团队；不能要求一切需求都先写完整自动化或以示例取代探索。"
+  },
+  {
+    "id": "BQ14",
+    "name": "Janet Gregory",
+    "role": "qa",
+    "title": "Testing from a holistic point of view",
+    "url": "https://janetgregory.ca/testing-from-a-holistic-point-of-view/",
+    "accessed_at": "2026-10-10",
+    "read_status": "original_body_read",
+    "source_method": "web search定位作者文章 → open原站正文95–140行；另一候选文章429/超时未计入",
+    "methods": [
+      "在发现、规划、构建、部署与观察各阶段明确测试活动。",
+      "同一构建产物跨环境验证，区分配置和数据差异。",
+      "利用线上观察检验原始假设，并在信息不足时回到上游。"
+    ],
+    "prompt": "请标出本需求在各阶段需要的质量证据，连接验收例子、构建验证和上线观察；发现需求不清时返回澄清，不把问题留到末端。",
+    "limits": "整体模型不是阶段硬门禁；原文图示与一句描述存在笔误，提炼依据后续逐阶段正文。"
+  },
+  {
+    "id": "BQ15",
+    "name": "Elisabeth Hendrickson",
+    "role": "qa",
+    "title": "The Agile Acid Test",
+    "url": "https://www.linkedin.com/pulse/agile-acid-test-elisabeth-hendrickson?tl=en",
+    "accessed_at": "2026-10-10",
+    "read_status": "original_body_read",
+    "source_method": "web search → open LinkedIn本人署名公开文章正文33–43行；作者说明原博客已退役",
+    "methods": [
+      "用持续交付价值、可持续节奏与适应变化评估流程。",
+      "识别为追求速度而牺牲质量和以可视化做微观管理的问题。",
+      "把反馈与协作效果纳入评估，避免只核对仪式执行。"
+    ],
+    "prompt": "评估测试流程时，请说明它如何缩短有效反馈、保护可持续节奏并支持需求变化；用实际结果验证，不以会议齐全证明敏捷。",
+    "limits": "作者2023年重发旧文；这是组织评估框架，不能单独作为功能验收依据。"
+  },
+  {
+    "id": "BQ16",
+    "name": "Anne-Marie Charrett",
+    "role": "qa",
+    "title": "Product Excellence - Continuous Quality from Discovery to Support",
+    "url": "https://www.annemariecharrett.com/product-excellence-continuous-quality-from-discovery-to-support/",
+    "accessed_at": "2026-10-10",
+    "read_status": "original_body_read",
+    "source_method": "web search → open作者署名原文23–115行；另读作者There are no bad testers only bad systems全文",
+    "methods": [
+      "以共同的客户价值定义贯通发现、交付与支持的质量。",
+      "主动设计反证与失败场景，抵消确认偏误。",
+      "让QA参与原型、观测与反馈，暴露团队交接处的缺口。"
+    ],
+    "prompt": "请先说明本功能给谁提供什么价值，再选择能验证价值和暴露失败的证据；把运维支持与客户反馈接回质量判断。",
+    "limits": "跨阶段协作不能由QA独自承担全部质量责任；生产验证仍需授权与适当隔离。"
+  },
+  {
+    "id": "BQ17",
+    "name": "Alan Page",
+    "role": "qa",
+    "title": "Peering Into the White Box: A Testers Approach to Code Reviews",
+    "url": "https://angryweasel.com/Articles/A%20testers%20approach%20to%20code%20reviews.pdf",
+    "accessed_at": "2026-10-10",
+    "read_status": "original_body_read",
+    "source_method": "web search → open作者站署名7页论文；读第2–3页评审步骤与摘要的根因/清单方法",
+    "methods": [
+      "让测试人员用风险视角参与代码评审。",
+      "每轮聚焦检查清单的一种缺陷，记录疑问与耗时。",
+      "用缺陷根因持续更新清单，通过评审讨论共享发现方法。"
+    ],
+    "prompt": "挑选本次变更最高风险的一段代码，围绕一个故障类别审查并记录证据；把已确认缺陷转化为后续评审提示。",
+    "limits": "作者团队测试人员普遍具备编程能力；文中60–90分钟是经验安排，不应机械作为每次任务配额。"
+  },
+  {
+    "id": "BQ18",
+    "name": "Angie Jones",
+    "role": "qa",
+    "title": "Guide to Conducting Test Automation Code Reviews",
+    "url": "https://applitools.com/blog/guide-to-test-automation-code-reviews/",
+    "accessed_at": "2026-10-10",
+    "read_status": "original_body_read",
+    "source_method": "web search → open Applitools本人署名正文77–155行；个人博客链接失败后采用发布机构原文",
+    "methods": [
+      "围绕一个业务行为检查所有受影响断言与不应变化的结果。",
+      "测试各自创建和清理数据，能够独立及并行运行。",
+      "审查稳定定位与条件等待，避免结构索引和固定sleep。"
+    ],
+    "prompt": "请评审自动化测试是否真的验证业务行为、是否遗漏连带结果，并检查数据隔离、定位稳定性和等待条件；给出具体漏报或误报例子。",
+    "limits": "文章含供应商产品推广；方法可独立采用，视觉检查不能替代必要业务断言。"
+  },
+  {
+    "id": "PO01",
+    "name": "Marty Cagan",
+    "role": "product",
+    "title": "The Four Big Risks",
+    "url": "https://www.svpg.com/four-big-risks/",
+    "accessed_at": "2026-10-10",
+    "read_status": "read_body",
+    "source_method": "web search_query 定位；web open/click 读取作者本人站点或本人署名机构原文的正文文本。",
+    "read_scope": "正文完整，重点段落23–39。",
+    "methods": [
+      "按价值、可用性、可实现性、商业可行性列风险，给每项指派责任岗位。",
+      "优先验证最可能使方案失败的价值或商业假设，再扩大交付。",
+      "产品、设计与工程共同选择验证方法，并用结果衡量成功。"
+    ],
+    "prompt": "请审查当前需求的四类风险。逐项输出已有证据、缺口、责任岗位、最低成本验证动作和失败后决策；先处理会推翻方案的风险。",
+    "limits": "适合新产品或重大功能探索；明确的小修不必填满四类表。责任分工不代表单岗能独自决定，不能把风险清单当作风险已被验证。",
+    "source_facts": "原文区分四类风险；PM负责价值和商业可行性，设计负责可用性，工程负责人负责可实现性；强调尽早与协作验证。",
+    "adaptation_note": "methods 与 prompt 为研究者根据所读原文转写的岗位方法；不冒充作者原话、完整理论或效果保证。"
+  },
+  {
+    "id": "PO02",
+    "name": "Teresa Torres",
+    "role": "product",
+    "title": "Sourcing Opportunities: Unlocking the Power of Opportunity Mapping",
+    "url": "https://www.producttalk.org/sourcing-opportunities/",
+    "accessed_at": "2026-10-10",
+    "read_status": "read_body",
+    "source_method": "web search_query 定位；web open/click 读取作者本人站点或本人署名机构原文的正文文本。",
+    "read_scope": "正文及作者公开视频文字稿完整，重点29–65。",
+    "methods": [
+      "围绕最近一次实际行为追问时间、人物、情境与逐步过程。",
+      "把机会写成具体用户在具体场景下的未满足需要，关联访谈证据。",
+      "先收集、再明确表达并组织机会结构，禁止凭空补用户故事。"
+    ],
+    "prompt": "请从访谈记录提取机会。每条包含用户、发生时刻、情境、痛点及记录位置；无法找到来源的内容标为假设，并列出下一轮追问。",
+    "limits": "适合需求发现和访谈分析；没有访谈时只能提出研究计划。单个故事提供线索，不能直接证明覆盖人数或优先级。",
+    "source_facts": "作者指出可行动机会具有特定客户、时间与情境，机会来自过往行为故事，访谈者需逐步挖掘细节。",
+    "adaptation_note": "methods 与 prompt 为研究者根据所读原文转写的岗位方法；不冒充作者原话、完整理论或效果保证。"
+  },
+  {
+    "id": "PO03",
+    "name": "Melissa Perri",
+    "role": "product",
+    "title": "What is Good Product Strategy?",
+    "url": "https://melissaperri.com/blog/2016/07/14/what-is-good-product-strategy",
+    "accessed_at": "2026-10-10",
+    "read_status": "read_body",
+    "source_method": "web search_query 定位；web open/click 读取作者本人站点或本人署名机构原文的正文文本。",
+    "read_scope": "正文完整，重点25–38、49–60。",
+    "methods": [
+      "用愿景、当前挑战、目标状态、当前状态连接战略与团队工作。",
+      "开始前量化基线，用实验移除到目标之间的障碍。",
+      "把路线图功能视为待验证实现途径，按客户与业务结果评估。"
+    ],
+    "prompt": "请把功能清单改写为目标驱动的策略：愿景、首要挑战、基线、目标状态、关键障碍与首个实验；给每项注明事实或假设，不编造基线。",
+    "limits": "适合方向规划和目标拆解；不替代已承诺项目的交付计划。文章发表于2016年，作者明确说明新思考在后续书与课程中；Uber数据是作者假设案例。",
+    "source_facts": "文章定义策略为可实现目标与愿景的系统，并给出四要素；要求先测当前状态，再通过实验排除障碍。",
+    "adaptation_note": "methods 与 prompt 为研究者根据所读原文转写的岗位方法；不冒充作者原话、完整理论或效果保证。"
+  },
+  {
+    "id": "PO04",
+    "name": "Shreyas Doshi",
+    "role": "product",
+    "title": "Get to the Core of the Thing",
+    "url": "https://shreyasdoshi.substack.com/p/get-to-the-core-of-the-thing",
+    "accessed_at": "2026-10-10",
+    "read_status": "read_body",
+    "source_method": "web search_query 定位；web open/click 读取作者本人站点或本人署名机构原文的正文文本。",
+    "read_scope": "正文完整，重点17–46。",
+    "methods": [
+      "把宽或深、平台或单点等抽象二选一改写成具体客户决策。",
+      "指出哪项能力会促使最近访谈的客户购买并留下。",
+      "用客户洞察与竞争差异决定功能下注，再解释产品范围。"
+    ],
+    "prompt": "请将这场抽象战略争论下降到具体决策：哪类客户、哪次真实困境、哪项能力、为什么胜过替代品、什么证据会推翻下注；缺证据时先列验证问题。",
+    "limits": "适合战略讨论空转时；不能据此跳过架构、监管或预算等真实约束。作者观点用于改进提问，不能证明某功能必然成功。",
+    "source_facts": "作者用AI创业公司宽/深选择为例，要求回到具体客户是否购买与留存、具体差异能力及实际下注。",
+    "adaptation_note": "methods 与 prompt 为研究者根据所读原文转写的岗位方法；不冒充作者原话、完整理论或效果保证。"
+  },
+  {
+    "id": "PO05",
+    "name": "Lenny Rachitsky",
+    "role": "product",
+    "title": "What is a good activation rate",
+    "url": "https://www.lennysnewsletter.com/p/what-is-a-good-activation-rate",
+    "accessed_at": "2026-10-10",
+    "read_status": "read_body",
+    "source_method": "web search_query 定位；web open/click 读取作者本人站点或本人署名机构原文的正文文本。",
+    "read_scope": "正文完整；联合作者Yuriy Timen；重点41–109、409–427。",
+    "methods": [
+      "选择较早显示用户获得价值且团队可影响的激活事件。",
+      "比较达到与未达到事件用户的后续留存，明确分母和时间窗。",
+      "通过改变激活行为的实验观察后续留存，区分相关线索与因果证据。"
+    ],
+    "prompt": "请为本产品提出激活事件候选，写清用户价值、事件口径、分母与观察窗；使用实际数据评估预测性，再设计验证留存影响的实验，列出尚不能下结论之处。",
+    "limits": "适合有用户行为数据的产品；样本少时先定假设并做定性研究。文中行业基准和两倍关系不是通用验收门槛，单纯前后上涨不足以排除混杂因素。",
+    "source_facts": "作者与Timen基于500余份问卷讨论激活；强调预测性和可操作性，反对过早以注册或过晚以重复购买定义激活，并提出实验检查。",
+    "adaptation_note": "methods 与 prompt 为研究者根据所读原文转写的岗位方法；不冒充作者原话、完整理论或效果保证。"
+  },
+  {
+    "id": "PO06",
+    "name": "Gibson Biddle",
+    "role": "product",
+    "title": "#3 The Strategy/Metric/Tactic Lockup",
+    "url": "https://gibsonbiddle.medium.com/3-the-strategy-metric-tactic-lock-up-b7539ec69a7e",
+    "accessed_at": "2026-10-10",
+    "read_status": "read_body",
+    "source_method": "web search_query 定位；web open/click 读取作者本人站点或本人署名机构原文的正文文本。",
+    "read_scope": "主文完整，重点57–67；未依赖图片表格。",
+    "methods": [
+      "每项策略配一个较敏感的代理指标及少量具体项目。",
+      "同时观察代理指标和最终留存，验证策略是否真的有效。",
+      "对有效策略增加投入，对未产生结果的项目止损。"
+    ],
+    "prompt": "请输出策略—代理指标—行动表，解释代理指标如何关联最终用户结果，给出验证周期和止损条件；当前没有关联证据的代理指标要明确标为待验证。",
+    "limits": "适合结果指标变化慢、需要中期判断的团队；代理指标不能替代最终结果。Netflix历史留存和项目成绩只作案例，不能套为目标。",
+    "source_facts": "作者解释留存变化慢，需敏感代理指标；每项策略通常两三项战术项目；结合代理指标与留存表现决定加码或停止。",
+    "adaptation_note": "methods 与 prompt 为研究者根据所读原文转写的岗位方法；不冒充作者原话、完整理论或效果保证。"
+  },
+  {
+    "id": "PO07",
+    "name": "John Cutler",
+    "role": "product",
+    "title": "TBM 12/52: The Basics",
+    "url": "https://cutlefish.substack.com/p/tbm-1252-the-basics",
+    "accessed_at": "2026-10-10",
+    "read_status": "read_body",
+    "source_method": "web search_query 定位；web open/click 读取作者本人站点或本人署名机构原文的正文文本。",
+    "read_scope": "主文完整，重点21–86。",
+    "methods": [
+      "为近期下注维护一页说明、研究记录、学习待办和责任团队。",
+      "区分单项实验特有指标与多次下注共同影响的稳定输入指标。",
+      "每次下注安排Kickoff与学习复盘，较远路线图保留较粗粒度。"
+    ],
+    "prompt": "请检查当前下注是否有目标、证据、负责人、特有指标、稳定输入指标和学习复盘时间；只补足最小必要材料，说明复盘如何改变下一次决策。",
+    "limits": "适合持续产品团队；短小任务无需完整流程，一年路线图也非普遍要求。不能用文档数量替代协作或学习。",
+    "source_facts": "文章列八项基础能力，要求每个下注有研究资料与学习待办；强调最后负责时刻再细化，以及启动和学习复盘。",
+    "adaptation_note": "methods 与 prompt 为研究者根据所读原文转写的岗位方法；不冒充作者原话、完整理论或效果保证。"
+  },
+  {
+    "id": "PO08",
+    "name": "Ken Norton",
+    "role": "product",
+    "title": "What’s the Deal With the Donuts?",
+    "url": "https://www.bringthedonuts.com/donuts/",
+    "accessed_at": "2026-10-10",
+    "read_status": "read_body",
+    "source_method": "web search_query 定位；web open/click 读取作者本人站点或本人署名机构原文的正文文本。",
+    "read_scope": "短文完整，重点14–24。",
+    "methods": [
+      "识别无人负责却影响成功的工作，如缺陷队列、文档整理与客户问题。",
+      "PM主动补齐协作空缺，用实际服务支持团队交付。"
+    ],
+    "prompt": "请找出本次交付中会掉到职责缝隙里的三项工作，说明影响、现有负责人及下一步；先补位解决阻塞，再明确长期归属，避免只转发问题。",
+    "limits": "适合跨岗协调与收尾；补位不等于长期包办、替代专业判断或越权。长期归属是本研究的实施补充，不声称为原文框架。",
+    "source_facts": "作者列出整理缺陷、文档和回复支持邮件，认为PM应做团队成功所需但容易无人处理的工作。",
+    "adaptation_note": "methods 与 prompt 为研究者根据所读原文转写的岗位方法；不冒充作者原话、完整理论或效果保证。"
+  },
+  {
+    "id": "PO09",
+    "name": "Julie Zhuo",
+    "role": "product",
+    "title": "The Looking Glass: You Cannot Teach Wisdom",
+    "url": "https://lg.substack.com/p/the-looking-glass-you-cannot-teach",
+    "accessed_at": "2026-10-10",
+    "read_status": "read_public_sections",
+    "source_method": "web search_query 定位；web open/click 读取作者本人站点或本人署名机构原文的正文文本。",
+    "read_scope": "公开正文已读；采用44–57访谈七问与108–135提案章节，付费后续未读。",
+    "methods": [
+      "先问最近真实经历，再问现有方案有效之处、最痛处和投入成本。",
+      "区分最佳经历、理想愿望与对方案的反馈，避免全部当行为证据。",
+      "用真实困境、影响规模及体验变化说明产品提案。"
+    ],
+    "prompt": "请设计一份访谈提纲，覆盖最近经历、现有方案、痛点、时间金钱成本与最佳体验；愿望和方案反馈单列。提案用真实用户的前后体验说明价值，缺少规模数据时标注待研究。",
+    "limits": "适合用户研究与提案沟通；受访者对假设方案的好评不能证明购买。页面有付费标识，未读取的订阅部分不计为研究。",
+    "source_facts": "公开章节列七项访谈问题；提案章节强调问题故事、规模和用户体验变化，而非展示全部功能。",
+    "adaptation_note": "methods 与 prompt 为研究者根据所读原文转写的岗位方法；不冒充作者原话、完整理论或效果保证。"
+  },
+  {
+    "id": "PO10",
+    "name": "April Dunford",
+    "role": "operations",
+    "title": "A Buyer-Centric Approach to Competitive Positioning",
+    "url": "https://aprildunford.substack.com/p/a-buyer-centric-approach-to-competitive",
+    "accessed_at": "2026-10-10",
+    "read_status": "read_body",
+    "source_method": "web search_query 定位；web open/click 读取作者本人站点或本人署名机构原文的正文文本。",
+    "read_scope": "主文完整，重点15–52。",
+    "methods": [
+      "从买家角度区分维持现状、选择竞争方案与因犹豫放弃采购。",
+      "只围绕实际进入采购候选名单的替代品证明差异价值，并明确不适合客户。",
+      "用迁移支持、分阶段方案或约定验收标准的POC降低决策成本。"
+    ],
+    "prompt": "请为目标客户建立替代方案比较：现状、真实候选、放弃采购的原因；输出我们的差异价值、适配客户特征、迁移阻力和最小风险验证方案。",
+    "limits": "适合B2B定位与复杂采购；不能把文中统计直接当本项目预测。POC仅在客户需要且可约定资源、期限、通过标准时采用。",
+    "source_facts": "作者分别讨论三种买家选择，并说明差异价值、排除不适合客户与减少采购风险；明确不受控POC可能拖慢销售。",
+    "adaptation_note": "methods 与 prompt 为研究者根据所读原文转写的岗位方法；不冒充作者原话、完整理论或效果保证。"
+  },
+  {
+    "id": "PO11",
+    "name": "Brian Balfour",
+    "role": "operations",
+    "title": "Why Most Companies Fail At Moving Up or Down Market",
+    "url": "https://brianbalfour.com/essays/key-lessons-for-100m-growth",
+    "accessed_at": "2026-10-10",
+    "read_status": "read_body",
+    "source_method": "web search_query 定位；web open/click 读取作者本人站点或本人署名机构原文的正文文本。",
+    "read_scope": "主文完整，重点36–46、83–117。",
+    "methods": [
+      "同时写出市场、产品、渠道与商业模式之间的匹配假设。",
+      "优先验证当前最关键假设，但保留其他假设之间的约束关系。",
+      "更换客群、定价或渠道时重新检查整组匹配。"
+    ],
+    "prompt": "请梳理本项目市场—产品—渠道—商业模式的匹配关系。每条写证据、脆弱假设和改变后的连带影响；选出当前最应验证的一条，避免同时扩张多个客群。",
+    "limits": "适合SaaS增长和进入新市场；原文主要讨论风投速度下的1亿美元规模目标，不是所有盈利小业务的硬门槛。历史公司渠道不代表现在仍适用。",
+    "source_facts": "作者要求四类匹配作为互相影响的系统；同时形成假设不意味着同时验证；渠道变化会要求产品等其他部分重新匹配。",
+    "adaptation_note": "methods 与 prompt 为研究者根据所读原文转写的岗位方法；不冒充作者原话、完整理论或效果保证。"
+  },
+  {
+    "id": "PO12",
+    "name": "Andrew Chen",
+    "role": "operations",
+    "title": "The Law of Shitty Clickthroughs",
+    "url": "https://andrewchen.com/the-law-of-shitty-clickthroughs/",
+    "accessed_at": "2026-10-10",
+    "read_status": "read_body",
+    "source_method": "web search_query 定位；web open/click 读取作者本人站点或本人署名机构原文的正文文本。",
+    "read_scope": "主文完整，重点30–70。",
+    "methods": [
+      "按时间与受众批次检查素材、渠道效果衰减，区分新鲜感与长期价值。",
+      "扩大预算前对获客成本上涨和用户价值下降做敏感性分析。",
+      "持续小额测试新素材与渠道，优先提供对用户有用的信息。"
+    ],
+    "prompt": "请评估本次渠道扩量：列出早期样本偏差、素材疲劳与受众稀释证据，给出成本上升/价值下降情景及停止阈值，再提出一个有限预算的新渠道实验。",
+    "limits": "适合线上获客与渠道评估；规律是经验概括，不是每个渠道必然按固定速度衰减。文中2012年前后渠道和CTR案例不可当现行基准。",
+    "source_facts": "作者列出新鲜感消失、竞争跟进、规模扩大后用户不匹配三因素，提醒小规模数据偏乐观，并建议持续新素材及渠道探索。",
+    "adaptation_note": "methods 与 prompt 为研究者根据所读原文转写的岗位方法；不冒充作者原话、完整理论或效果保证。"
+  },
+  {
+    "id": "PO13",
+    "name": "Sean Ellis",
+    "role": "operations",
+    "title": "Optimization Mistakes that Kill Startups",
+    "url": "https://www.startup-marketing.com/optimization-mistakes-that-kill-startups/",
+    "accessed_at": "2026-10-10",
+    "read_status": "read_body",
+    "source_method": "web search_query 定位；web open/click 读取作者本人站点或本人署名机构原文的正文文本。",
+    "read_scope": "主文完整，重点13–23；作者站点分类页交叉确认。",
+    "methods": [
+      "优化前研究最依赖产品的用户，明确必须保护的核心价值。",
+      "每次漏斗改动用用户群组跟踪结果，负向结果支持回滚。",
+      "按实现成本和成功可能性筛选实验，避免在核心价值未成立时只优化流程。"
+    ],
+    "prompt": "请检查我们是否已有核心价值证据，再建立实验清单：目标用户、必需体验、改动、群组追踪、成功与回滚条件；把可能伤害忠实用户价值的方案标出来。",
+    "limits": "适合初创增长优化；40%失望度是作者经验基准，不作强制产品市场匹配判定。网络效应产品存在原文明确例外，不能用聚焦核心价值为忽视严重缺陷辩护。",
+    "source_facts": "原文讨论过早优化、缺乏有意测量、伤害核心用户价值三种错误，并要求研究最热爱产品用户的使用场景。",
+    "adaptation_note": "methods 与 prompt 为研究者根据所读原文转写的岗位方法；不冒充作者原话、完整理论或效果保证。"
+  },
+  {
+    "id": "PO14",
+    "name": "Casey Winters",
+    "role": "operations",
+    "title": "With Growth, Don't Forget About the Long Term",
+    "url": "https://www.caseyaccidental.com/p/long-term-growth",
+    "accessed_at": "2026-10-10",
+    "read_status": "read_body",
+    "source_method": "web search_query 定位；web open/click 读取作者本人站点或本人署名机构原文的正文文本。",
+    "read_scope": "主文完整，重点12–22。",
+    "methods": [
+      "按渠道、账号类型和获客活动拆分留存与复购群组。",
+      "同时跟踪即时转化和长期复购，避免短期指标单独决定扩量。",
+      "按业务周期设短中长期复查，优惠活动计入延迟兑换人群。"
+    ],
+    "prompt": "请复盘此获客活动，按渠道及加入方式拆分同期用户，比较首单、复购和成本；为短中长期观察窗写结论与未成熟数据，不因首周漂亮结果直接建议扩量。",
+    "limits": "适合有复购和留存周期的业务；原文一周、一月、六月需按业务调整。其贬低游客选项的历史文案不采用，只保留分组和长期测量方法。",
+    "source_facts": "作者介绍游客下单与优惠券案例：短期数据良好可能被长期复购推翻；延迟兑换优惠券人群改变了总体价值判断。",
+    "adaptation_note": "methods 与 prompt 为研究者根据所读原文转写的岗位方法；不冒充作者原话、完整理论或效果保证。"
+  },
+  {
+    "id": "PO15",
+    "name": "Elena Verna",
+    "role": "operations",
+    "title": "I want to eliminate my own job",
+    "url": "https://www.elenaverna.com/p/i-want-to-eliminate-my-own-job",
+    "accessed_at": "2026-10-10",
+    "read_status": "read_body",
+    "source_method": "web search_query 定位；web open/click 读取作者本人站点或本人署名机构原文的正文文本。",
+    "read_scope": "正文读取至战略工作章节及后续可见内容；核心32–107。另一篇retention页面只返回标题，未计入。",
+    "methods": [
+      "先审计激活、变现、传播闭环、分析与归因等增长基础是否真正可用。",
+      "把重复基础工作整理为可复用流程，明确输入数据与输出检查。",
+      "基础可靠后将运营精力投入新增长循环、活动与渠道假设。"
+    ],
+    "prompt": "请检查增长基础：事件采集、归因、激活定义、变现与传播闭环；逐项提供可验证证据。对可重复部分提出自动化草案、人工检查点与失败处理，再列一项值得研究的新增长机制。",
+    "limits": "适合增长基础设施和Agent流程建设；文章关于全面自动化是作者愿景与主张，不是产品能力验证。人工检查与失败处理是本研究补充，实际发信和投放仍受授权约束。",
+    "source_facts": "作者描述团队反复修补激活、变现和未测完整传播循环；主张把分析、归因、实验等基础能力编码，再把人力投入创造性策略。",
+    "adaptation_note": "methods 与 prompt 为研究者根据所读原文转写的岗位方法；不冒充作者原话、完整理论或效果保证。"
+  },
+  {
+    "id": "PO16",
+    "name": "Wes Bush",
+    "role": "operations",
+    "title": "Turn Your Product Into a Growth Engine With This User Onboarding Framework",
+    "url": "https://productled.com/blog/user-onboarding-framework",
+    "accessed_at": "2026-10-10",
+    "read_status": "read_body",
+    "source_method": "web search_query 定位；web open/click 读取作者本人站点或本人署名机构原文的正文文本。",
+    "read_scope": "主文完整，重点46–170。",
+    "methods": [
+      "列出用户获得首个价值的必要步骤，删除无关步骤并延后高级设置。",
+      "在空状态、清单及必要提示中引导用户完成核心任务。",
+      "按注册、初次成功、目标实现等行为信号提供适时帮助。"
+    ],
+    "prompt": "请走查新用户从进入到首次获得价值的路径。把每步标为必需、可删除或可延后，设计最少的界面帮助与行为触发提醒，并用达成价值率和耗时验证。",
+    "limits": "适合可自助体验的SaaS；不能删除必要安全或业务步骤。行为提醒需遵守用户偏好及发送授权，文章提升幅度不作效果承诺。",
+    "source_facts": "作者用直线路径、产品引导与会话引导组成Bowling Alley框架；重点是缩短实际体验价值的时间，反对无差别定时邮件。",
+    "adaptation_note": "methods 与 prompt 为研究者根据所读原文转写的岗位方法；不冒充作者原话、完整理论或效果保证。"
+  },
+  {
+    "id": "PO17",
+    "name": "Peep Laja",
+    "role": "operations",
+    "title": "Think About Customer Experience, Not Just Conversion Optimization",
+    "url": "https://cxl.com/blog/think-about-customer-experience-not-just-conversion-optimization/",
+    "accessed_at": "2026-10-10",
+    "read_status": "read_body",
+    "source_method": "web search_query 定位；web open/click 读取作者本人站点或本人署名机构原文的正文文本。",
+    "read_scope": "主文完整，重点20–82。",
+    "methods": [
+      "把转化率与收入、成本和整体体验一起检查，避免亏损促销制造假增长。",
+      "按流量来源拆分表现，防止总体平均掩盖渠道质量。",
+      "以新用户身份走完整旅程，并结合真实用户测试检查服务、页面与兑现承诺。"
+    ],
+    "prompt": "请审查本次转化优化：按来源拆分用户与结果，检查利润和后续体验；实际走查新用户路径，记录广告承诺、落地页、使用及服务之间的断点，并给出验证动作。",
+    "limits": "适合转化与客户旅程诊断；内部走查不能替代真实用户测试。文章老案例与引用统计未经本研究独立核验，不采用为当前行业事实。",
+    "source_facts": "作者用低价销售例子说明转化率可与利润冲突；强调来源分组、产品声誉、完整体验和定期用户测试。",
+    "adaptation_note": "methods 与 prompt 为研究者根据所读原文转写的岗位方法；不冒充作者原话、完整理论或效果保证。"
+  },
+  {
+    "id": "PO18",
+    "name": "Seth Godin",
+    "role": "operations",
+    "title": "The smallest viable audience",
+    "url": "https://seths.blog/2022/05/the-smallest-viable-audience/",
+    "accessed_at": "2026-10-10",
+    "read_status": "read_body",
+    "source_method": "web search_query 定位；web open/click 读取作者本人站点或本人署名机构原文的正文文本。",
+    "read_scope": "短文完整，重点50–64。",
+    "methods": [
+      "明确最小可持续服务人群及为其解决的具体事情。",
+      "以体验深度和连接感促进同类人群口碑，而非等待随机流量。",
+      "用若服务消失用户是否会在意的标准检查价值。"
+    ],
+    "prompt": "请定义我们最先服务的具体人群、他们要完成的事、为何会持续选择我们，以及能自然转述给同类人的价值；补列规模与付费可持续性待验证假设。",
+    "limits": "适合定位、内容与早期市场聚焦；越小不必然越好，必须验证可持续性。可持续性测算为本研究实施补充，非原文提供的财务模型。",
+    "source_facts": "作者要求主动选择服务对象与目的，提供足够好体验使客户愿意传播；指出聚焦和规模不矛盾。",
+    "adaptation_note": "methods 与 prompt 为研究者根据所读原文转写的岗位方法；不冒充作者原话、完整理论或效果保证。"
+  },
+  {
+    "id": "UF01",
+    "name": "Jakob Nielsen",
+    "role": "ui",
+    "title": "10 Usability Heuristics for User Interface Design",
+    "url": "https://www.nngroup.com/articles/ten-usability-heuristics/",
+    "accessed_at": "2026-10-10",
+    "read_status": "read_primary_body",
+    "source_method": "web 搜索→打开正文→HTTP 抽取正文核读",
+    "methods": [
+      "每项操作及时反馈状态，并用用户熟悉的词解释结果。",
+      "优先消除高代价错误，提供可发现的取消、撤销和恢复入口。",
+      "让所需信息在当前任务上下文可见，减少跨页记忆。"
+    ],
+    "prompt": "以真实任务逐步审查状态、术语、退出和错误恢复；为每个发现给出界面位置、用户影响与具体改法。",
+    "limits": "启发式是检查框架，不能代替目标用户测试；本文为持续修订版本。"
+  },
+  {
+    "id": "UF02",
+    "name": "Don Norman",
+    "role": "ui",
+    "title": "Signifiers, not affordances",
+    "url": "https://jnd.org/signifiers-not-affordances/",
+    "accessed_at": "2026-10-10",
+    "read_status": "read_primary_body",
+    "source_method": "web 搜索→打开本人站正文→定位 Signifiers 段",
+    "methods": [
+      "明确展示哪里可操作、当前发生什么和有哪些下一步。",
+      "检查人为线索与偶然线索，避免空白、轨迹等被用户误解。",
+      "数字界面丢失实物线索时，主动补充位置和剩余量提示。"
+    ],
+    "prompt": "逐个关键控件描述用户能看到的操作线索和预期结果；找出必须靠猜测的行为，补足可感知提示后再验证理解。",
+    "limits": "线索依赖社会习惯且可能不可靠；文章不是视觉样式清单。"
+  },
+  {
+    "id": "UF03",
+    "name": "Jared Spool",
+    "role": "ui",
+    "title": "The Back Story for the $300 Million Button",
+    "url": "https://archive.uie.com/brainsparks/2011/10/17/the-back-story-for-the-300-million-button/",
+    "accessed_at": "2026-10-10",
+    "read_status": "read_primary_body",
+    "source_method": "web 搜索→打开UIE本人署名文章→核读完整正文；另读UX Strategy Means Business演讲稿作补充",
+    "methods": [
+      "先观察真实任务中的卡点，再用生产行为数据检查是否普遍发生。",
+      "核查整个任务链的埋点，包括认证、恢复与返回步骤，防止漏斗遗漏。",
+      "把解除阻碍的设计变化与完成行为、业务结果联系起来测量。"
+    ],
+    "prompt": "从任务观察提出假设，逐步核对漏斗事件是否完整；对关键流失点补足证据，再提出减少阻碍的方案并比较实施前后结果。",
+    "limits": "这是匿名历史客户案例，收益不可直接外推；文章展示观察与分析过程，不等同于随机对照因果证明。"
+  },
+  {
+    "id": "UF04",
+    "name": "Luke Wroblewski",
+    "role": "ui",
+    "title": "Inline Validation in Web Forms",
+    "url": "https://alistapart.com/article/inline-validation-in-web-forms/",
+    "accessed_at": "2026-10-10",
+    "read_status": "read_primary_body",
+    "source_method": "web 搜索→打开署名原文→核读研究与 After/While 段",
+    "methods": [
+      "对难猜答案或限制较多的字段优先考虑就地校验。",
+      "开放输入通常完成后校验；需要即时帮助时设置合理延迟。",
+      "反馈保持可见，区分格式符合要求与内容真实正确。"
+    ],
+    "prompt": "为每个字段指定规则提示、触发时机和反馈持久性；用完成时长、错误率与满意度比较，避免用户尚未输入就报错。",
+    "limits": "依据22人的注册表单研究；不能外推为所有表单都应实时校验。"
+  },
+  {
+    "id": "UF05",
+    "name": "Bruce Tognazzini",
+    "role": "ui",
+    "title": "First Principles of Interaction Design (Revised & Expanded)",
+    "url": "https://asktog.com/atc/principles-of-interaction-design/",
+    "accessed_at": "2026-10-10",
+    "read_status": "read_primary_body",
+    "source_method": "web 搜索→打开本人站→HTTP 核读 Introduction/Aesthetics/Anticipation/Autonomy",
+    "methods": [
+      "每一步在当地提供所需工具与信息，减少离开任务寻找资源。",
+      "保持状态可见、及时且准确，支持用户掌握进度。",
+      "视觉改版也要比较学习成本、满意度和生产效率。"
+    ],
+    "prompt": "按任务步骤检查缺失信息、状态可信度和控制权；视觉调整后列出需要复核的行为指标，避免仅凭审美判断改善。",
+    "limits": "长篇原则含历史设备案例；具体尺寸和实现需按当前平台验证。"
+  },
+  {
+    "id": "UF06",
+    "name": "Aarron Walter",
+    "role": "ui",
+    "title": "Connected UX",
+    "url": "https://alistapart.com/article/connected-ux/",
+    "accessed_at": "2026-10-10",
+    "read_status": "read_primary_body",
+    "source_method": "web 搜索→打开署名原文→HTTP 核读正文",
+    "methods": [
+      "把访谈、可用性发现、客服反馈和行为数据放入可检索研究库。",
+      "借助主题与用户类型标签跨来源寻找模式，减少重复研究。",
+      "定期提炼洞见并允许跨职能贡献，避免研究报告沉没。"
+    ],
+    "prompt": "先检索已有研究，再列出证据来源、矛盾与缺口；将设计决定回链到观察记录，并把新发现保存为其他岗位可复用的条目。",
+    "limits": "集中数据不等于自动可靠；权限、隐私和样本偏差需另行处理，勿照搬旧工具。"
+  },
+  {
+    "id": "UF07",
+    "name": "Brad Frost",
+    "role": "ui",
+    "title": "Atomic Design Methodology",
+    "url": "https://atomicdesign.bradfrost.com/chapter-2/",
+    "accessed_at": "2026-10-10",
+    "read_status": "read_primary_body",
+    "source_method": "web 搜索→打开作者在线书章节→核读 Pages 与 part/whole",
+    "methods": [
+      "同时考察组件与整页，反复验证局部修改对整体的影响。",
+      "用真实代表性内容检验模板，再反馈修正底层组件。",
+      "覆盖长短文案、数据数量和权限差异等页面变体。"
+    ],
+    "prompt": "交付可复用组件时同步给出真实页面示例和极端内容；发现整页失效时回改组件规则，说明哪些变体共享结构。",
+    "limits": "原子设计是思考模型，不要求机械五层目录或先造完组件再做页面。"
+  },
+  {
+    "id": "UF08",
+    "name": "Vitaly Friedman",
+    "role": "ui",
+    "title": "Designing Better Error Messages UX",
+    "url": "https://www.smashingmagazine.com/2022/08/error-messages-ux-design/",
+    "accessed_at": "2026-10-10",
+    "read_status": "read_primary_body",
+    "source_method": "web 搜索→打开署名原文→核读位置、摘要与结尾实践",
+    "methods": [
+      "错误提示说明可执行修正方法并给正确输入示例。",
+      "采用文字与图标等多种线索，不只依赖红色。",
+      "根据键盘、自动填充和表格位置安排错误与摘要，确保可同时看见输入。"
+    ],
+    "prompt": "补全失败路径，注明提示位置、修正方式与回到字段的方法；在移动键盘和表格场景检查遮挡，并观察错误恢复时长。",
+    "limits": "字段上方提示有布局移动代价；校验时机、滚动方式需用具体任务验证。"
+  },
+  {
+    "id": "UF09",
+    "name": "Steve Krug",
+    "role": "ui",
+    "title": "You say “potato,” I say “focus group”",
+    "url": "https://sensible.com/you-say-potato-i-say-focus-group/",
+    "accessed_at": "2026-10-10",
+    "read_status": "read_primary_body",
+    "source_method": "web 搜索→打开本人站博文→核读全文",
+    "methods": [
+      "可用性测试让参与者实际使用产品以发现困惑与阻碍。",
+      "将意见讨论与实际操作观察分清，避免证据错用。",
+      "邀请利益相关者观看一次测试，让方法差异变得可理解。"
+    ],
+    "prompt": "把验收问题改写成可执行任务，记录参与者实际动作和卡点；口头喜欢或满意不能单独证明任务能够完成。",
+    "limits": "短文只解释方法差异，没有提供样本量、完整招募与主持规则。"
+  },
+  {
+    "id": "UF10",
+    "name": "Dan Abramov",
+    "role": "frontend",
+    "title": "Writing Resilient Components",
+    "url": "https://overreacted.io/writing-resilient-components/",
+    "accessed_at": "2026-10-10",
+    "read_status": "read_primary_body",
+    "source_method": "web 搜索→打开本人站文章→核读数据流实例及 recap",
+    "methods": [
+      "让渲染与副作用响应 props/state 更新，避免无意复制初值。",
+      "组件应能承受重复渲染和多个实例，不依赖偶然时序。",
+      "把真正局部的交互状态留在需要它的范围。"
+    ],
+    "prompt": "检查参数更新、重复渲染、双实例和局部状态隔离；按行为故障调整设计，并说明副作用依赖，避免以格式一致替代正确性。",
+    "limits": "文章含旧 React API；迁移时核对项目版本，原则不能当成强制全局状态规则。"
+  },
+  {
+    "id": "UF11",
+    "name": "Kent C. Dodds",
+    "role": "frontend",
+    "title": "Avoid Nesting when you're Testing",
+    "url": "https://kentcdodds.com/blog/avoid-nesting-when-youre-testing",
+    "accessed_at": "2026-10-10",
+    "read_status": "read_primary_body",
+    "source_method": "web 搜索→打开本人署名文章→核读嵌套、setup 与 cleanup",
+    "methods": [
+      "测试数据就近建立，减少嵌套钩子修改共享变量。",
+      "需要复用时使用返回明确上下文的 setup 函数。",
+      "清理放在可靠生命周期中，保证断言失败也能释放资源。"
+    ],
+    "prompt": "让每个重要行为测试的输入、操作与预期可直接看懂；只抽取真实重复，并核查失败时清理和测试间隔离。",
+    "limits": "并非禁止 before/after 钩子；服务器生命周期等仍需要它们。"
+  },
+  {
+    "id": "UF12",
+    "name": "Addy Osmani",
+    "role": "frontend",
+    "title": "Start Performance Budgeting",
+    "url": "https://addyosmani.com/blog/performance-budgets/",
+    "accessed_at": "2026-10-10",
+    "read_status": "read_primary_body",
+    "source_method": "web 搜索→打开本人站→HTTP 核读全文",
+    "methods": [
+      "设计阶段共同确定按页面和目标设备区分的性能预算。",
+      "组合体验时序与资源数量指标，避免只看单一分数。",
+      "把回归检查接入交付，并通过按需加载等方式权衡新增功能。"
+    ],
+    "prompt": "先说明目标设备、网络和关键任务，再提出可测量预算及回归检查；新增依赖、图片或动效时说明成本和用户收益。",
+    "limits": "2018年的阈值与指标只作案例；实际预算应由当前产品基线和用户条件确定。"
+  },
+  {
+    "id": "UF13",
+    "name": "Lea Verou",
+    "role": "frontend",
+    "title": "Eigensolutions: composability as the antidote to overfit",
+    "url": "https://lea.verou.me/blog/2023/eigensolutions/",
+    "accessed_at": "2026-10-10",
+    "read_status": "read_primary_body",
+    "source_method": "web 搜索→打开本人站→HTTP 核读 overfitting/composability/layering",
+    "methods": [
+      "用多种不同用例检验抽象，避免为单例不断堆特例。",
+      "把专用功能拆成可组合原语，并评估独立交付价值。",
+      "用易用快捷方式包裹底层能力，让常见任务容易、复杂任务可扩展。"
+    ],
+    "prompt": "提出组件或 API 抽象前给出多样用例；比较通用能力与实现成本，提供常见路径的简便入口，并保留合理扩展点。",
+    "limits": "主要针对创作工具与API；作者明确反对为所有问题追求通解。"
+  },
+  {
+    "id": "UF14",
+    "name": "Una Kravets",
+    "role": "frontend",
+    "title": "@container and :has(): two powerful new responsive APIs landing in Chromium 105",
+    "url": "https://developer.chrome.com/blog/has-with-cq-m105?hl=en",
+    "accessed_at": "2026-10-10",
+    "read_status": "read_primary_body",
+    "source_method": "web 搜索→打开 Chrome 机构署名文章→核读示例正文",
+    "methods": [
+      "把组件内部布局调整绑定到容器可用空间。",
+      "根据实际子内容存在与否调整组件样式。",
+      "将空间条件和内容条件组合，验证同一组件多处复用。"
+    ],
+    "prompt": "在侧栏、主区域及有无图片的内容组合中验证组件；选择容器查询或内容选择器时说明作用范围，并核对目标浏览器支持。",
+    "limits": "2022文章中的支持矩阵已过时；不意味着视口媒体查询可以全部删除。"
+  },
+  {
+    "id": "UF15",
+    "name": "Josh W. Comeau",
+    "role": "frontend",
+    "title": "What The Heck, z-index??",
+    "url": "https://www.joshwcomeau.com/css/stacking-contexts/",
+    "accessed_at": "2026-10-10",
+    "read_status": "read_primary_body",
+    "source_method": "web 搜索→打开本人站教程→核读上下文与修复示例",
+    "methods": [
+      "先画出堆叠上下文关系再比较 z-index。",
+      "检查定位、透明度等是否意外创建局部上下文。",
+      "按组件需要明确隔离边界，避免靠不断加大数值修补遮挡。"
+    ],
+    "prompt": "遇到弹层遮挡时说明参与元素所属上下文及其创建原因；在真实页面验证修复，并区分 DOM 层级与堆叠层级。",
+    "limits": "文章示例不能覆盖所有顶层元素、裁剪和合成层问题；需检查实际浏览器行为。"
+  },
+  {
+    "id": "UF16",
+    "name": "Sarah Drasner",
+    "role": "frontend",
+    "title": "Animation in Design Systems",
+    "url": "https://24ways.org/2016/animation-in-design-systems/",
+    "accessed_at": "2026-10-10",
+    "read_status": "read_primary_body",
+    "source_method": "web 搜索→打开作者作品目录→跟随原文到24ways核读全文；CSS-Tricks原候选正文被阻挡，未计入",
+    "methods": [
+      "先审计现有动效和缺失反馈，再确定少量共用模式。",
+      "把时间、缓动和进出场角色拆为可复用设计资源。",
+      "按必要性、工作量与复用价值优先交付动效。"
+    ],
+    "prompt": "给每个动效说明其状态反馈或空间关系用途；提供一致的时间与缓动规则，从高频交互开始，并记录移动端验证。",
+    "limits": "2016年示例中的库和设备建议需更新；减少动态效果等现代可访问性要求需另查标准。"
+  },
+  {
+    "id": "UF17",
+    "name": "Jeremy Keith",
+    "role": "frontend",
+    "title": "Responsive Enhancement",
+    "url": "https://adactio.com/articles/7985",
+    "accessed_at": "2026-10-10",
+    "read_status": "read_primary_body",
+    "source_method": "web 搜索→打开本人站转载本人原文→核读正文",
+    "methods": [
+      "先识别核心用户任务，再以最基础可行技术实现。",
+      "在可靠基础上增加增强能力，隔离脚本故障的影响。",
+      "接受浏览器呈现不同，只要求核心任务可完成。"
+    ],
+    "prompt": "明确核心任务与增强功能，验证脚本未加载或能力缺失时的可用路径；按能力逐步增强，并说明必要依赖。",
+    "limits": "不要求所有高级功能都无JavaScript复刻；高度专用应用需要评估可行降级范围。"
+  },
+  {
+    "id": "UF18",
+    "name": "Rachel Andrew",
+    "role": "frontend",
+    "title": "Grid, content re-ordering and accessibility",
+    "url": "https://rachelandrew.co.uk/archives/2019/06/04/grid-content-re-ordering-and-accessibility/",
+    "accessed_at": "2026-10-10",
+    "read_status": "read_primary_body",
+    "source_method": "web 搜索→打开本人站文章→核读全部正文",
+    "methods": [
+      "分别检查视觉顺序、DOM阅读顺序和键盘跳转顺序。",
+      "审查 reverse、dense 和显式网格定位导致的重排。",
+      "用实际 Tab 遍历或辅助工具验证每个关键布局。"
+    ],
+    "prompt": "实现响应式布局后逐一走查焦点路径和阅读顺序；发现视觉与操作脱节时调整结构，并在交付中记录证据。",
+    "limits": "2019文章描述当时CSS机制；新阅读顺序能力需按当前兼容性核查，自动工具不能替代实际体验。"
+  }
+]

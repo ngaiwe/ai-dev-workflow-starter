@@ -1,0 +1,4 @@
+interface:
+  display_name: "架构图设计专家"
+  short_description: "架构图数字员工：依据项目代码绘制系统、部署与调用关系图，提供可查看成果与核验依据"
+  default_prompt: "使用 $expert-architecture，根据当前项目代码绘制架构图，沿用项目视觉并核对组件、边界与调用关系。"

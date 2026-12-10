@@ -1,0 +1,6 @@
+interface:
+  display_name: "前端工程师（前端）"
+  short_description: "前端开发专家：页面实现、交互、UI还原与前后端联调，按任务范围交付成果并标明验证证据"
+  default_prompt: "使用 $expert-frontend。请按已确认的需求与设计实现前端，并验证相关交互和接口联调。"
+policy:
+  allow_implicit_invocation: true

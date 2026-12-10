@@ -1,0 +1,26 @@
+{
+  "executed_at": "2026-10-10T04:43:55.343340+00:00",
+  "python": "3.9.6 (default, Nov 11 2024, 03:15:38) \n[Clang 16.0.0 (clang-1600.0.26.6)]",
+  "platform": "macOS-15.7.3-arm64-arm-64bit",
+  "cwd": "/tmp/dev-team-qa-fixture-20261010",
+  "command": [
+    "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_booking_acceptance"
+  ],
+  "exit_code": 1,
+  "sha256_before": {
+    "requirements.md": "130420f77d429d42ea1f76aaa28274a64a1db116c7bf5b6f1a5698ed8209dc88",
+    "service.py": "58f8a5b9607d2626ad9f2d1287fa27d47d7b8553576c8f1f8a7a5ab1ee17b089",
+    "test_booking_acceptance.py": "38bf8d02aed203cfe0bffd64dc1953eacb9bcdf30894ab943c8dc9ce50e45246"
+  },
+  "sha256_after": {
+    "requirements.md": "130420f77d429d42ea1f76aaa28274a64a1db116c7bf5b6f1a5698ed8209dc88",
+    "service.py": "58f8a5b9607d2626ad9f2d1287fa27d47d7b8553576c8f1f8a7a5ab1ee17b089",
+    "test_booking_acceptance.py": "38bf8d02aed203cfe0bffd64dc1953eacb9bcdf30894ab943c8dc9ce50e45246"
+  },
+  "unchanged": true
+}

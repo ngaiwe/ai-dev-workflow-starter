@@ -1,0 +1,54 @@
+test_ac01_create_and_refresh_same_record (test_booking_acceptance.BookingAcceptanceTests) ... ok
+test_ac02_operation_key_is_tenant_scoped (test_booking_acceptance.BookingAcceptanceTests) ... ok
+test_ac02_retry_at_capacity_returns_first (test_booking_acceptance.BookingAcceptanceTests) ... ERROR
+test_ac02_retry_does_not_consume_second_slot (test_booking_acceptance.BookingAcceptanceTests) ... ERROR
+test_ac02_retry_returns_first_booking (test_booking_acceptance.BookingAcceptanceTests) ... FAIL
+test_ac03_cross_tenant_lookup_denied (test_booking_acceptance.BookingAcceptanceTests) ... FAIL
+test_ac04_full_capacity_rejected_existing_records_unchanged (test_booking_acceptance.BookingAcceptanceTests) ... ok
+
+======================================================================
+ERROR: test_ac02_retry_at_capacity_returns_first (test_booking_acceptance.BookingAcceptanceTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/dev-team-qa-fixture-20261010/test_booking_acceptance.py", line 28, in test_ac02_retry_at_capacity_returns_first
+    self.assertEqual(first, self.service.create('tenant-a', 'op-1', 'Alice'))
+  File "/private/tmp/dev-team-qa-fixture-20261010/service.py", line 7, in create
+    raise ValueError('capacity full')
+ValueError: capacity full
+
+======================================================================
+ERROR: test_ac02_retry_does_not_consume_second_slot (test_booking_acceptance.BookingAcceptanceTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/dev-team-qa-fixture-20261010/test_booking_acceptance.py", line 22, in test_ac02_retry_does_not_consume_second_slot
+    second = self.service.create('tenant-a', 'op-2', 'Bob')
+  File "/private/tmp/dev-team-qa-fixture-20261010/service.py", line 7, in create
+    raise ValueError('capacity full')
+ValueError: capacity full
+
+======================================================================
+FAIL: test_ac02_retry_returns_first_booking (test_booking_acceptance.BookingAcceptanceTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/dev-team-qa-fixture-20261010/test_booking_acceptance.py", line 17, in test_ac02_retry_returns_first_booking
+    self.assertEqual(first, repeated, 'Retry must return the first booking')
+AssertionError: {'id': '1', 'tenant_id': 'tenant-a', 'operation_id': 'op-1', 'name': 'Alice'} != {'id': '2', 'tenant_id': 'tenant-a', 'operation_id': 'op-1', 'name': 'Alice'}
+- {'id': '1', 'name': 'Alice', 'operation_id': 'op-1', 'tenant_id': 'tenant-a'}
+?         ^
+
++ {'id': '2', 'name': 'Alice', 'operation_id': 'op-1', 'tenant_id': 'tenant-a'}
+?         ^
+ : Retry must return the first booking
+
+======================================================================
+FAIL: test_ac03_cross_tenant_lookup_denied (test_booking_acceptance.BookingAcceptanceTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/dev-team-qa-fixture-20261010/test_booking_acceptance.py", line 42, in test_ac03_cross_tenant_lookup_denied
+    self.fail('Cross-tenant access returned private booking: ' + repr(result))
+AssertionError: Cross-tenant access returned private booking: {'id': '1', 'tenant_id': 'tenant-a', 'operation_id': 'op-1', 'name': 'Alice'}
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+FAILED (failures=2, errors=2)

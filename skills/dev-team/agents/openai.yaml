@@ -1,0 +1,6 @@
+interface:
+  display_name: "研发专家团"
+  short_description: "产品经理统筹研发六岗位，按需调用架构图专岗，分阶段确认并完成真实验收"
+  default_prompt: "使用 $dev-team，由产品经理组织六岗位团队处理我的需求，按约定阶段汇报并等待确认。"
+policy:
+  allow_implicit_invocation: true

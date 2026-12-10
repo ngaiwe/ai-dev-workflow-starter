@@ -1,0 +1,44 @@
+{
+  "default_engine": "planner",
+  "engines": {
+    "planner": {
+      "label": "规划与交互引擎（需求/PRD/原型/看图/验收）",
+      "description": "负责需求沟通、PRD 起稿、HTML 原型设计、视觉看图评审、大任务拆分与最终业务验收"
+    },
+    "executor": {
+      "label": "确定性执行引擎（编码/重构/运维/独立 QA）",
+      "description": "负责多文件编码、重度重构、Bug 修复、单元测试、只读红队审阅与独立 QA 回归执行"
+    }
+  },
+  "role_routing": {
+    "dev_product_manager": "planner",
+    "dev_operations": "planner",
+    "dev_ui": "planner",
+    "dev_architecture": "planner",
+    "dev_frontend": "executor",
+    "dev_backend": "executor",
+    "dev_qa": "executor"
+  },
+  "isolated_session_roles": [
+    "dev_qa"
+  ],
+  "reasoning_effort": {
+    "default": "high",
+    "by_role": {
+      "dev_architecture": "xhigh",
+      "dev_backend": "high",
+      "dev_qa": "high",
+      "dev_frontend": "medium",
+      "dev_product_manager": "medium",
+      "dev_ui": "medium",
+      "dev_operations": "low"
+    },
+    "high_complexity_keywords": [
+      "架构", "重构", "并发", "事务", "安全", "鉴权",
+      "迁移", "疑难", "根因", "性能优化", "死锁", "竞态"
+    ],
+    "low_complexity_keywords": [
+      "注释", "格式化", "lint", "文案", "typo", "重命名", "readme"
+    ]
+  }
+}

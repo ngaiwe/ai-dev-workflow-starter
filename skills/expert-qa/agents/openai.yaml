@@ -1,0 +1,6 @@
+interface:
+  display_name: "QA（QA）"
+  short_description: "QA测试专家：独立测试、缺陷复现、回归与交付证据，按任务范围交付成果并标明验证证据"
+  default_prompt: "使用 $expert-qa。请独立验证这个功能，列出实际结果、可复现缺陷和未验证范围。"
+policy:
+  allow_implicit_invocation: true
